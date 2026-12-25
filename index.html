@@ -447,6 +447,78 @@
       text-align: right;
     }
 
+        .audio-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .audio-nav-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+    }
+
+    .audio-track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .audio-track:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .audio-track.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .audio-track .track-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .audio-track .track-index {
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
     /* ================= ME CAROUSEL ================= */
     .me-carousel-wrap {
       margin-top: 1rem;
@@ -1519,19 +1591,31 @@
         </div>
       </div>
 
-      <!-- ME AUDIO PLAYER -->
+         <!-- ME AUDIO PLAYLIST -->
       <div class="section-label reveal" style="margin-top:2.5rem;">Music</div>
-      <div class="audio-card reveal">
-        <div class="audio-info">
-          <div class="audio-title">What I usually sing daily</div>
-          <div class="audio-sub">Young & Beautiful</div>
+      <div class="audio-card reveal" id="meAudioCard">
+        <div class="audio-header-row">
+          <div class="audio-info">
+            <div class="audio-title" id="audioTitle">Loading...</div>
+            <div class="audio-sub" id="audioSub">from audio/list.json</div>
+          </div>
+          <div class="audio-count" id="audioCount"></div>
         </div>
+
         <div class="audio-controls">
           <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">▶</button>
           <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" />
           <span class="audio-time" id="audioTime">0:00</span>
         </div>
-        <audio id="meAudio" src="audio/intro.mp3" preload="metadata"></audio>
+
+        <div class="audio-nav-row">
+          <button class="btn-ghost" onclick="prevTrack()">← Previous</button>
+          <button class="btn-ghost" onclick="nextTrack()">Next →</button>
+        </div>
+
+        <div class="audio-playlist" id="audioPlaylist"></div>
+
+        <audio id="meAudio" preload="metadata"></audio>
       </div>
 
       <!-- ME CAROUSEL -->
@@ -2251,22 +2335,112 @@
       carouselEl.addEventListener('mouseleave', restartMeCarouselTimer);
     }
 
-    /* ================= ME AUDIO PLAYER ================= */
+       /* ================= ME AUDIO PLAYLIST ================= */
     var meAudio = document.getElementById('meAudio');
     var audioToggle = document.getElementById('audioToggle');
     var audioSeek = document.getElementById('audioSeek');
     var audioTime = document.getElementById('audioTime');
+    var audioTitle = document.getElementById('audioTitle');
+    var audioSub = document.getElementById('audioSub');
+    var audioCount = document.getElementById('audioCount');
+    var audioPlaylist = document.getElementById('audioPlaylist');
+
+    var AUDIO_FOLDER = 'audio/';
+    var AUDIO_MANIFEST = AUDIO_FOLDER + 'list.json';
+    var audioTracks = [];
+    var audioIndex = 0;
 
     function fmtTime(t) {
+      if (!t || isNaN(t)) return '0:00';
       var m = Math.floor(t / 60);
       var s = Math.floor(t % 60);
       return m + ':' + (s < 10 ? '0' + s : s);
     }
 
+    function loadAudioFromManifest() {
+      fetch(AUDIO_MANIFEST, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('manifest missing');
+          return res.json();
+        })
+        .then(function (data) {
+          var items = (data && data.tracks) || [];
+          audioTracks = items.map(function (it) {
+            return {
+              url: AUDIO_FOLDER + it.file,
+              title: it.title || it.file,
+              sub: it.sub || ''
+            };
+          });
+          if (!audioTracks.length) throw new Error('empty');
+          audioIndex = 0;
+          renderAudioPlaylist();
+          loadTrack(audioIndex, false);
+        })
+        .catch(function () {
+          if (audioTitle) audioTitle.textContent = 'No audio tracks found';
+          if (audioSub) audioSub.textContent = 'Add MP3s to audio/ and list them in audio/list.json';
+          if (audioCount) audioCount.style.display = 'none';
+        });
+    }
+
+    function renderAudioPlaylist() {
+      if (!audioPlaylist) return;
+      audioPlaylist.innerHTML = '';
+      audioTracks.forEach(function (track, i) {
+        var btn = document.createElement('button');
+        btn.className = 'audio-track' + (i === audioIndex ? ' active' : '');
+        btn.innerHTML =
+          '<span class="track-name">' + track.title + '</span>' +
+          '<span class="track-index">' + String(i + 1).padStart(2, '0') + '</span>';
+        btn.onclick = function () {
+          loadTrack(i, true);
+        };
+        audioPlaylist.appendChild(btn);
+      });
+    }
+
+    function highlightActiveTrack() {
+      if (!audioPlaylist) return;
+      audioPlaylist.querySelectorAll('.audio-track').forEach(function (t, i) {
+        t.classList.toggle('active', i === audioIndex);
+      });
+    }
+
+    function loadTrack(index, autoplay) {
+      if (!audioTracks.length) return;
+      audioIndex = (index + audioTracks.length) % audioTracks.length;
+      var track = audioTracks[audioIndex];
+
+      meAudio.src = track.url;
+      meAudio.load();
+      audioTitle.textContent = track.title;
+      audioSub.textContent = track.sub || '';
+      audioCount.textContent = (audioIndex + 1) + ' / ' + audioTracks.length;
+      audioSeek.value = 0;
+      audioTime.textContent = '0:00';
+      audioToggle.textContent = '▶';
+      highlightActiveTrack();
+
+      if (autoplay) {
+        meAudio.play().catch(function () {});
+      }
+    }
+
+    function nextTrack() {
+      if (!audioTracks.length) return;
+      loadTrack(audioIndex + 1, true);
+    }
+
+    function prevTrack() {
+      if (!audioTracks.length) return;
+      loadTrack(audioIndex - 1, true);
+    }
+
     function toggleAudio() {
-      if (!meAudio) return;
+      if (!meAudio || !meAudio.src) return;
       if (meAudio.paused) {
-        meAudio.play();
+        meAudio.play().catch(function () {});
       } else {
         meAudio.pause();
       }
@@ -2280,29 +2454,38 @@
         audioToggle.textContent = '▶';
       });
       meAudio.addEventListener('loadedmetadata', function () {
-        if (meAudio.duration) {
+        if (meAudio.duration && isFinite(meAudio.duration)) {
           audioTime.textContent = '0:00 / ' + fmtTime(meAudio.duration);
         }
       });
       meAudio.addEventListener('timeupdate', function () {
-        if (meAudio.duration) {
+        if (meAudio.duration && isFinite(meAudio.duration)) {
           audioSeek.value = (meAudio.currentTime / meAudio.duration) * 100;
           audioTime.textContent = fmtTime(meAudio.currentTime) + ' / ' + fmtTime(meAudio.duration);
         }
       });
       audioSeek.addEventListener('input', function () {
-        if (meAudio.duration) {
+        if (meAudio.duration && isFinite(meAudio.duration)) {
           meAudio.currentTime = (audioSeek.value / 100) * meAudio.duration;
         }
       });
       meAudio.addEventListener('ended', function () {
-        audioToggle.textContent = '▶';
-        audioSeek.value = 0;
-        audioTime.textContent = '0:00 / ' + fmtTime(meAudio.duration);
+        if (audioTracks.length > 1) {
+          loadTrack(audioIndex + 1, true);
+        } else {
+          audioToggle.textContent = '▶';
+          audioSeek.value = 0;
+          audioTime.textContent = '0:00 / ' + fmtTime(meAudio.duration);
+        }
+      });
+      meAudio.addEventListener('error', function () {
+        if (audioSub) {
+          audioSub.textContent = 'Could not load audio. Check file path in audio/list.json';
+        }
       });
     }
 
-    loadCarouselFromManifest();
+    loadAudioFromManifest();
 
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
