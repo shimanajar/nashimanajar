@@ -2044,13 +2044,35 @@
 
     activateReveals(document.getElementById('tab-me'));
 
-    /* ================= ME CAROUSEL ================= */
+        /* ================= ME CAROUSEL ================= */
     var meCarouselIndex = 0;
-    var meCarouselImages = [
-      { url: 'images/me1.jpg', caption: 'A quiet afternoon' },
-      { url: 'images/me2.jpg', caption: 'Somewhere I like to be' },
-      { url: 'images/me3.jpg', caption: 'Little moments' }
-    ];
+    var meCarouselImages = []; // loaded dynamically from carousel.images/list.json
+    var CAROUSEL_FOLDER = 'carousel.images/';
+    var CAROUSEL_MANIFEST = CAROUSEL_FOLDER + 'list.json';
+
+    function loadCarouselFromManifest() {
+      fetch(CAROUSEL_MANIFEST, { cache: 'no-store' })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var items = (data && data.images) || [];
+          meCarouselImages = items.map(function (it) {
+            return {
+              url: CAROUSEL_FOLDER + it.file,
+              caption: it.caption || ''
+            };
+          });
+          renderMeCarousel();
+          restartMeCarouselTimer();
+        })
+        .catch(function () {
+          // fallback if manifest missing
+          var caption = document.getElementById('meCarouselCaption');
+          if (caption) {
+            caption.textContent = 'Add images to carousel.images/ and list them in list.json';
+            caption.style.display = 'block';
+          }
+        });
+    }
     var meCarouselTimer = null;
 
     function parseCarouselInput(text) {
@@ -2148,8 +2170,7 @@
       carouselEl.addEventListener('mouseleave', restartMeCarouselTimer);
     }
 
-    renderMeCarousel();
-    restartMeCarouselTimer();
+        loadCarouselFromManifest();
 
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
