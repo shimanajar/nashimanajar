@@ -369,9 +369,87 @@
       text-transform: uppercase;
     }
 
+    /* ================= ME AUDIO ================= */
+    .audio-card {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .audio-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .audio-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .audio-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px -6px var(--accent);
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .audio-btn:hover { transform: scale(1.06); box-shadow: 0 10px 22px -6px var(--accent); }
+
+    .audio-seek {
+      flex-grow: 1;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--border-strong);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .audio-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .audio-seek::-moz-range-thumb {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+    }
+
+    .audio-time {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: right;
+    }
+
     /* ================= ME CAROUSEL ================= */
     .me-carousel-wrap {
-      margin-top: 2.5rem;
+      margin-top: 1rem;
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1441,6 +1519,21 @@
         </div>
       </div>
 
+      <!-- ME AUDIO PLAYER -->
+      <div class="section-label reveal" style="margin-top:2.5rem;">A little sound</div>
+      <div class="audio-card reveal">
+        <div class="audio-info">
+          <div class="audio-title">Voice note</div>
+          <div class="audio-sub">A short hello from Nashimah</div>
+        </div>
+        <div class="audio-controls">
+          <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">▶</button>
+          <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" />
+          <span class="audio-time" id="audioTime">0:00</span>
+        </div>
+        <audio id="meAudio" src="audio/intro.mp3" preload="metadata"></audio>
+      </div>
+
       <!-- ME CAROUSEL -->
       <div class="section-label reveal" style="margin-top:2.5rem;">A few moments</div>
       <div class="me-carousel-wrap reveal" id="meCarousel">
@@ -1853,8 +1946,8 @@
           <input type="text" id="setEmail" />
         </div>
         <div class="settings-field">
-          <label>Me carousel images (one per line: URL | Caption)</label>
-          <textarea id="setCarousel" placeholder="images/photo1.jpg | First caption&#10;images/photo2.jpg | Second caption"></textarea>
+          <label>Audio URL</label>
+          <input type="text" id="setAudio" placeholder="audio/intro.mp3" />
         </div>
         <div class="settings-actions">
           <button class="settings-btn primary" onclick="applySettings()">Apply in browser</button>
@@ -2044,9 +2137,9 @@
 
     activateReveals(document.getElementById('tab-me'));
 
-        /* ================= ME CAROUSEL ================= */
+    /* ================= ME CAROUSEL ================= */
     var meCarouselIndex = 0;
-    var meCarouselImages = []; // loaded dynamically from carousel.images/list.json
+    var meCarouselImages = [];
     var CAROUSEL_FOLDER = 'carousel.images/';
     var CAROUSEL_MANIFEST = CAROUSEL_FOLDER + 'list.json';
 
@@ -2065,7 +2158,6 @@
           restartMeCarouselTimer();
         })
         .catch(function () {
-          // fallback if manifest missing
           var caption = document.getElementById('meCarouselCaption');
           if (caption) {
             caption.textContent = 'Add images to carousel.images/ and list them in list.json';
@@ -2073,19 +2165,8 @@
           }
         });
     }
-    var meCarouselTimer = null;
 
-    function parseCarouselInput(text) {
-      if (!text) return [];
-      return text.split('\n').map(function (line) {
-        line = line.trim();
-        if (!line) return null;
-        var parts = line.split('|');
-        var url = (parts[0] || '').trim();
-        var caption = (parts[1] || '').trim();
-        return url ? { url: url, caption: caption } : null;
-      }).filter(Boolean);
-    }
+    var meCarouselTimer = null;
 
     function renderMeCarousel() {
       var track = document.getElementById('meCarouselTrack');
@@ -2170,7 +2251,58 @@
       carouselEl.addEventListener('mouseleave', restartMeCarouselTimer);
     }
 
-        loadCarouselFromManifest();
+    /* ================= ME AUDIO PLAYER ================= */
+    var meAudio = document.getElementById('meAudio');
+    var audioToggle = document.getElementById('audioToggle');
+    var audioSeek = document.getElementById('audioSeek');
+    var audioTime = document.getElementById('audioTime');
+
+    function fmtTime(t) {
+      var m = Math.floor(t / 60);
+      var s = Math.floor(t % 60);
+      return m + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function toggleAudio() {
+      if (!meAudio) return;
+      if (meAudio.paused) {
+        meAudio.play();
+      } else {
+        meAudio.pause();
+      }
+    }
+
+    if (meAudio && audioToggle) {
+      meAudio.addEventListener('play', function () {
+        audioToggle.textContent = '❚❚';
+      });
+      meAudio.addEventListener('pause', function () {
+        audioToggle.textContent = '▶';
+      });
+      meAudio.addEventListener('loadedmetadata', function () {
+        if (meAudio.duration) {
+          audioTime.textContent = '0:00 / ' + fmtTime(meAudio.duration);
+        }
+      });
+      meAudio.addEventListener('timeupdate', function () {
+        if (meAudio.duration) {
+          audioSeek.value = (meAudio.currentTime / meAudio.duration) * 100;
+          audioTime.textContent = fmtTime(meAudio.currentTime) + ' / ' + fmtTime(meAudio.duration);
+        }
+      });
+      audioSeek.addEventListener('input', function () {
+        if (meAudio.duration) {
+          meAudio.currentTime = (audioSeek.value / 100) * meAudio.duration;
+        }
+      });
+      meAudio.addEventListener('ended', function () {
+        audioToggle.textContent = '▶';
+        audioSeek.value = 0;
+        audioTime.textContent = '0:00 / ' + fmtTime(meAudio.duration);
+      });
+    }
+
+    loadCarouselFromManifest();
 
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
@@ -2277,7 +2409,7 @@
       }, 1800);
     }
 
-    /* ================= SETTINGS GATE ================= */
+    /* ================= SETTINGS ================= */
     var ADMIN_PASSWORD = 'nashimah-admin-2025';
 
     function openSettings() {
@@ -2316,9 +2448,7 @@
       document.getElementById('setMeTag').value = s.meTag || '';
       document.getElementById('setAboutHeadline').value = s.aboutHeadline || '';
       document.getElementById('setEmail').value = s.email || '';
-      document.getElementById('setCarousel').value = (s.carousel || []).map(function (c) {
-        return c.url + (c.caption ? ' | ' + c.caption : '');
-      }).join('\n');
+      document.getElementById('setAudio').value = s.audio || '';
     }
 
     function applySettings() {
@@ -2328,7 +2458,7 @@
       s.meTag = document.getElementById('setMeTag').value.trim();
       s.aboutHeadline = document.getElementById('setAboutHeadline').value.trim();
       s.email = document.getElementById('setEmail').value.trim();
-      s.carousel = parseCarouselInput(document.getElementById('setCarousel').value);
+      s.audio = document.getElementById('setAudio').value.trim();
       saveSettings(s);
       renderSettings(s);
     }
@@ -2362,10 +2492,9 @@
           if (a.textContent.indexOf('@') > -1) a.textContent = s.email;
         });
       }
-      if (s.carousel && s.carousel.length) {
-        meCarouselImages = s.carousel;
-        renderMeCarousel();
-        restartMeCarouselTimer();
+      if (s.audio && meAudio) {
+        meAudio.src = s.audio;
+        meAudio.load();
       }
     }
 
@@ -2383,12 +2512,11 @@
       a.remove();
     }
 
-    /* Hidden trigger 1: URL parameter ?admin=1 */
+    /* Hidden triggers */
     if (window.location.search.indexOf('admin=1') > -1) {
       openSettings();
     }
 
-    /* Hidden trigger 2: triple-tap bottom-right corner */
     (function cornerTrigger() {
       var taps = 0;
       var lastTap = 0;
