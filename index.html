@@ -369,6 +369,50 @@
       text-transform: uppercase;
     }
 
+    /* ================= ME SPLIT LAYOUT ================= */
+    .me-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .me-left,
+    .me-right {
+      min-width: 0;
+    }
+
+    .me-left .me-hero {
+      text-align: left;
+      padding: 0 0 1.5rem;
+    }
+
+    .me-left .me-avatar {
+      margin: 0 0 1rem;
+    }
+
+    .me-left .me-hero p {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .me-left .me-cards {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .me-left .me-quote {
+      margin-top: 1.8rem;
+    }
+
+    .me-right .audio-card {
+      margin-top: 0.5rem;
+    }
+
+    .me-right .me-carousel-wrap {
+      margin-top: 0.5rem;
+    }
+
     /* ================= ME AUDIO ================= */
     .audio-card {
       margin-top: 1rem;
@@ -447,7 +491,7 @@
       text-align: right;
     }
 
-        .audio-header-row {
+    .audio-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -1491,6 +1535,24 @@
     }
 
     /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .me-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .me-left .me-hero {
+        text-align: center;
+        padding: 1rem 0 2rem;
+      }
+      .me-left .me-avatar {
+        margin: 0 auto 1.2rem;
+      }
+      .me-left .me-hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
     @media (max-width: 820px) {
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .topbar-inner { justify-content: center; }
@@ -1554,85 +1616,97 @@
   <!-- TAB 0: ME -->
   <section class="panel active" id="tab-me">
     <div class="container">
-      <div class="me-hero">
-        <div class="me-avatar reveal">NN</div>
-        <h1 class="reveal">Hi, I'm Nashimah</h1>
-        <div class="me-tag reveal">A curious mind who likes making sense of things</div>
-        <p class="reveal">
-          This page is just me — not my job title, not my resume. The small things,
-          the quirks, the interests, and the way I see the world.
-        </p>
-      </div>
+      <div class="me-split">
 
-      <div class="me-cards">
-        <div class="me-card reveal">
-          <div class="me-tagline">Who I am</div>
-          <h3>Quietly curious</h3>
-          <p>I notice patterns, ask questions, and enjoy figuring out how things work —
-             whether it's a system, a process, or a person.</p>
-        </div>
-        <div class="me-card reveal">
-          <div class="me-tagline">What I enjoy</div>
-          <h3>Simple pleasures</h3>
-          <p>Good coffee, long walks, a good puzzle, and the satisfaction of finishing
-             something that was once a messy idea.</p>
-        </div>
-        <div class="me-card reveal">
-          <div class="me-tagline">How I think</div>
-          <h3>Calm and steady</h3>
-          <p>I prefer thoughtful over loud. I like to listen first, understand the
-             problem, then solve it properly — not quickly.</p>
-        </div>
-        <div class="me-card reveal">
-          <div class="me-tagline">What matters</div>
-          <h3>Doing things right</h3>
-          <p>Honesty, kindness, and work I can stand behind. I'd rather do fewer
-             things properly than many things poorly.</p>
-        </div>
-      </div>
-
-         <!-- ME AUDIO PLAYLIST -->
-      <div class="section-label reveal" style="margin-top:2.5rem;">Music</div>
-      <div class="audio-card reveal" id="meAudioCard">
-        <div class="audio-header-row">
-          <div class="audio-info">
-            <div class="audio-title" id="audioTitle">Loading...</div>
-            <div class="audio-sub" id="audioSub">from audio/list.json</div>
+        <!-- LEFT COLUMN: intro, trait cards, quote -->
+        <div class="me-left">
+          <div class="me-hero">
+            <div class="me-avatar reveal">NN</div>
+            <h1 class="reveal">Hi, I'm Nashimah</h1>
+            <div class="me-tag reveal">A curious mind who likes making sense of things</div>
+            <p class="reveal">
+              This page is just me — not my job title, not my resume. The small things,
+              the quirks, the interests, and the way I see the world.
+            </p>
           </div>
-          <div class="audio-count" id="audioCount"></div>
+
+          <div class="me-cards">
+            <div class="me-card reveal">
+              <div class="me-tagline">Who I am</div>
+              <h3>Quietly curious</h3>
+              <p>I notice patterns, ask questions, and enjoy figuring out how things work —
+                 whether it's a system, a process, or a person.</p>
+            </div>
+            <div class="me-card reveal">
+              <div class="me-tagline">What I enjoy</div>
+              <h3>Simple pleasures</h3>
+              <p>Good coffee, long walks, a good puzzle, and the satisfaction of finishing
+                 something that was once a messy idea.</p>
+            </div>
+            <div class="me-card reveal">
+              <div class="me-tagline">How I think</div>
+              <h3>Calm and steady</h3>
+              <p>I prefer thoughtful over loud. I like to listen first, understand the
+                 problem, then solve it properly — not quickly.</p>
+            </div>
+            <div class="me-card reveal">
+              <div class="me-tagline">What matters</div>
+              <h3>Doing things right</h3>
+              <p>Honesty, kindness, and work I can stand behind. I'd rather do fewer
+                 things properly than many things poorly.</p>
+            </div>
+          </div>
+
+          <div class="me-quote reveal">
+            <p>"I don't need to be the loudest person in the room. I just want to leave things better than I found them."</p>
+            <span>— Nashimah</span>
+          </div>
         </div>
 
-        <div class="audio-controls">
-          <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">▶</button>
-          <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" />
-          <span class="audio-time" id="audioTime">0:00</span>
+        <!-- RIGHT COLUMN: music + carousel -->
+        <div class="me-right">
+
+          <!-- ME AUDIO PLAYLIST -->
+          <div class="section-label reveal">Music</div>
+          <div class="audio-card reveal" id="meAudioCard">
+            <div class="audio-header-row">
+              <div class="audio-info">
+                <div class="audio-title" id="audioTitle">Loading...</div>
+                <div class="audio-sub" id="audioSub">from audio/list.json</div>
+              </div>
+              <div class="audio-count" id="audioCount"></div>
+            </div>
+
+            <div class="audio-controls">
+              <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">▶</button>
+              <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" />
+              <span class="audio-time" id="audioTime">0:00</span>
+            </div>
+
+            <div class="audio-nav-row">
+              <button class="btn-ghost" onclick="prevTrack()">← Previous</button>
+              <button class="btn-ghost" onclick="nextTrack()">Next →</button>
+            </div>
+
+            <div class="audio-playlist" id="audioPlaylist"></div>
+
+            <audio id="meAudio" preload="metadata"></audio>
+          </div>
+
+          <!-- ME CAROUSEL -->
+          <div class="section-label reveal" style="margin-top:2rem;">A few moments</div>
+          <div class="me-carousel-wrap reveal" id="meCarousel">
+            <div class="me-carousel-track" id="meCarouselTrack">
+              <!-- slides injected by JS -->
+            </div>
+            <button class="me-carousel-arrow me-carousel-prev" onclick="meCarouselPrev()" aria-label="Previous">&#8592;</button>
+            <button class="me-carousel-arrow me-carousel-next" onclick="meCarouselNext()" aria-label="Next">&#8594;</button>
+            <div class="me-carousel-dots" id="meCarouselDots"></div>
+            <div class="me-carousel-caption" id="meCarouselCaption"></div>
+          </div>
+
         </div>
 
-        <div class="audio-nav-row">
-          <button class="btn-ghost" onclick="prevTrack()">← Previous</button>
-          <button class="btn-ghost" onclick="nextTrack()">Next →</button>
-        </div>
-
-        <div class="audio-playlist" id="audioPlaylist"></div>
-
-        <audio id="meAudio" preload="metadata"></audio>
-      </div>
-
-      <!-- ME CAROUSEL -->
-      <div class="section-label reveal" style="margin-top:2.5rem;">A few moments</div>
-      <div class="me-carousel-wrap reveal" id="meCarousel">
-        <div class="me-carousel-track" id="meCarouselTrack">
-          <!-- slides injected by JS -->
-        </div>
-        <button class="me-carousel-arrow me-carousel-prev" onclick="meCarouselPrev()" aria-label="Previous">&#8592;</button>
-        <button class="me-carousel-arrow me-carousel-next" onclick="meCarouselNext()" aria-label="Next">&#8594;</button>
-        <div class="me-carousel-dots" id="meCarouselDots"></div>
-        <div class="me-carousel-caption" id="meCarouselCaption"></div>
-      </div>
-
-      <div class="me-quote reveal">
-        <p>"I don't need to be the loudest person in the room. I just want to leave things better than I found them."</p>
-        <span>— Nashimah</span>
       </div>
     </div>
   </section>
@@ -2232,7 +2306,7 @@
         .then(function (res) { return res.json(); })
         .then(function (data) {
           var items = (data && data.images) || [];
-                    meCarouselImages = items.map(function (it) {
+          meCarouselImages = items.map(function (it) {
             var file = it.file || '';
             var url = file.indexOf('carousel.images/') === 0
               ? file
@@ -2339,7 +2413,7 @@
       carouselEl.addEventListener('mouseleave', restartMeCarouselTimer);
     }
 
-       /* ================= ME AUDIO PLAYLIST ================= */
+    /* ================= ME AUDIO PLAYLIST ================= */
     var meAudio = document.getElementById('meAudio');
     var audioToggle = document.getElementById('audioToggle');
     var audioSeek = document.getElementById('audioSeek');
@@ -2370,8 +2444,10 @@
         .then(function (data) {
           var items = (data && data.tracks) || [];
           audioTracks = items.map(function (it) {
+            var file = it.file || '';
+            var url = file.indexOf('audio/') === 0 ? file : AUDIO_FOLDER + file;
             return {
-              url: AUDIO_FOLDER + it.file,
+              url: url,
               title: it.title || it.file,
               sub: it.sub || ''
             };
@@ -2397,9 +2473,7 @@
         btn.innerHTML =
           '<span class="track-name">' + track.title + '</span>' +
           '<span class="track-index">' + String(i + 1).padStart(2, '0') + '</span>';
-        btn.onclick = function () {
-          loadTrack(i, true);
-        };
+        btn.onclick = function () { loadTrack(i, true); };
         audioPlaylist.appendChild(btn);
       });
     }
