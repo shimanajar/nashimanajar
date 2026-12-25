@@ -369,6 +369,123 @@
       text-transform: uppercase;
     }
 
+    /* ================= ME CAROUSEL ================= */
+    .me-carousel-wrap {
+      margin-top: 2.5rem;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .me-carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform;
+    }
+
+    .me-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1rem 2.5rem;
+    }
+
+    .me-slide-inner {
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .me-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .me-carousel-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 0.55rem;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .me-carousel-arrow {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .me-carousel-arrow:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .me-carousel-prev { left: 0.8rem; }
+    .me-carousel-next { right: 0.8rem; }
+
+    .me-carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 2.4rem;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+      z-index: 5;
+    }
+
+    .me-carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .me-carousel-dot.active {
+      background: var(--accent);
+      width: 24px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
     /* ================= ABOUT HERO ================= */
     .about-grid {
       display: grid;
@@ -1180,7 +1297,8 @@
     }
     .settings-field input[type="text"],
     .settings-field input[type="password"],
-    .settings-field input[type="url"] {
+    .settings-field input[type="url"],
+    .settings-field textarea {
       width: 100%;
       padding: 0.6rem 0.75rem;
       border-radius: 10px;
@@ -1190,6 +1308,7 @@
       font-family: inherit;
       font-size: 0.9rem;
     }
+    .settings-field textarea { min-height: 90px; resize: vertical; }
 
     .settings-actions {
       display: flex;
@@ -1232,6 +1351,7 @@
       .slide h3 { font-size: 1.2rem; }
       .game-area { padding: 1.4rem; }
       .seq-num { min-width: 46px; height: 46px; font-size: 1.05rem; }
+      .me-carousel-arrow { width: 32px; height: 32px; font-size: 0.85rem; }
     }
 
     @media (max-width: 720px) {
@@ -1243,6 +1363,8 @@
       .me-hero h1 { font-size: 1.75rem; }
       .profile-card { width: 100%; max-width: 260px; }
       .options { grid-template-columns: repeat(2, 1fr); }
+      .me-slide { padding: 0.6rem 0.6rem 2rem; }
+      .me-carousel-caption { font-size: 0.7rem; padding: 0.3rem 0.7rem; }
     }
   </style>
 </head>
@@ -1317,6 +1439,18 @@
           <p>Honesty, kindness, and work I can stand behind. I'd rather do fewer
              things properly than many things poorly.</p>
         </div>
+      </div>
+
+      <!-- ME CAROUSEL -->
+      <div class="section-label reveal" style="margin-top:2.5rem;">A few moments</div>
+      <div class="me-carousel-wrap reveal" id="meCarousel">
+        <div class="me-carousel-track" id="meCarouselTrack">
+          <!-- slides injected by JS -->
+        </div>
+        <button class="me-carousel-arrow me-carousel-prev" onclick="meCarouselPrev()" aria-label="Previous">&#8592;</button>
+        <button class="me-carousel-arrow me-carousel-next" onclick="meCarouselNext()" aria-label="Next">&#8594;</button>
+        <div class="me-carousel-dots" id="meCarouselDots"></div>
+        <div class="me-carousel-caption" id="meCarouselCaption"></div>
       </div>
 
       <div class="me-quote reveal">
@@ -1718,6 +1852,10 @@
           <label>Connect email</label>
           <input type="text" id="setEmail" />
         </div>
+        <div class="settings-field">
+          <label>Me carousel images (one per line: URL | Caption)</label>
+          <textarea id="setCarousel" placeholder="images/photo1.jpg | First caption&#10;images/photo2.jpg | Second caption"></textarea>
+        </div>
         <div class="settings-actions">
           <button class="settings-btn primary" onclick="applySettings()">Apply in browser</button>
           <button class="settings-btn" onclick="exportHTML()">Export updated HTML</button>
@@ -1842,7 +1980,7 @@
       });
     })();
 
-    /* ================= SLIDESHOW ================= */
+    /* ================= PROJECT SLIDESHOW ================= */
     var currentSlide = 0;
     var slideTimer = null;
 
@@ -1905,6 +2043,113 @@
     }
 
     activateReveals(document.getElementById('tab-me'));
+
+    /* ================= ME CAROUSEL ================= */
+    var meCarouselIndex = 0;
+    var meCarouselImages = [
+      { url: 'images/me1.jpg', caption: 'A quiet afternoon' },
+      { url: 'images/me2.jpg', caption: 'Somewhere I like to be' },
+      { url: 'images/me3.jpg', caption: 'Little moments' }
+    ];
+    var meCarouselTimer = null;
+
+    function parseCarouselInput(text) {
+      if (!text) return [];
+      return text.split('\n').map(function (line) {
+        line = line.trim();
+        if (!line) return null;
+        var parts = line.split('|');
+        var url = (parts[0] || '').trim();
+        var caption = (parts[1] || '').trim();
+        return url ? { url: url, caption: caption } : null;
+      }).filter(Boolean);
+    }
+
+    function renderMeCarousel() {
+      var track = document.getElementById('meCarouselTrack');
+      var dots = document.getElementById('meCarouselDots');
+      var caption = document.getElementById('meCarouselCaption');
+      if (!track || !dots) return;
+
+      track.innerHTML = '';
+      dots.innerHTML = '';
+
+      if (!meCarouselImages.length) {
+        caption.textContent = 'Add images in Settings';
+        return;
+      }
+
+      meCarouselImages.forEach(function (item, i) {
+        var slide = document.createElement('div');
+        slide.className = 'me-slide';
+        slide.innerHTML =
+          '<div class="me-slide-inner">' +
+            '<img src="' + item.url + '" alt="' + (item.caption || 'Photo') + '" />' +
+          '</div>';
+        track.appendChild(slide);
+
+        var dot = document.createElement('button');
+        dot.className = 'me-carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to image ' + (i + 1));
+        dot.onclick = function () { goMeCarousel(i); };
+        dots.appendChild(dot);
+      });
+
+      meCarouselIndex = 0;
+      updateMeCarousel();
+    }
+
+    function updateMeCarousel() {
+      var track = document.getElementById('meCarouselTrack');
+      var dots = document.getElementById('meCarouselDots');
+      var caption = document.getElementById('meCarouselCaption');
+      if (!track) return;
+
+      var count = meCarouselImages.length;
+      if (!count) return;
+
+      meCarouselIndex = (meCarouselIndex + count) % count;
+      track.style.transform = 'translateX(-' + (meCarouselIndex * 100) + '%)';
+
+      dots.querySelectorAll('.me-carousel-dot').forEach(function (d, i) {
+        d.classList.toggle('active', i === meCarouselIndex);
+      });
+
+      var cap = meCarouselImages[meCarouselIndex].caption || '';
+      if (caption) {
+        caption.textContent = cap;
+        caption.style.display = cap ? 'block' : 'none';
+      }
+    }
+
+    function goMeCarousel(index) {
+      meCarouselIndex = index;
+      updateMeCarousel();
+      restartMeCarouselTimer();
+    }
+    function meCarouselNext() { meCarouselIndex++; updateMeCarousel(); restartMeCarouselTimer(); }
+    function meCarouselPrev() { meCarouselIndex--; updateMeCarousel(); restartMeCarouselTimer(); }
+
+    function restartMeCarouselTimer() {
+      if (meCarouselTimer) clearInterval(meCarouselTimer);
+      if (meCarouselImages.length > 1) {
+        meCarouselTimer = setInterval(function () {
+          meCarouselIndex++;
+          updateMeCarousel();
+        }, 5000);
+      }
+    }
+
+    var carouselEl = document.getElementById('meCarousel');
+    if (carouselEl) {
+      carouselEl.addEventListener('mouseenter', function () {
+        if (meCarouselTimer) clearInterval(meCarouselTimer);
+      });
+      carouselEl.addEventListener('mouseleave', restartMeCarouselTimer);
+    }
+
+    renderMeCarousel();
+    restartMeCarouselTimer();
 
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
@@ -2050,6 +2295,9 @@
       document.getElementById('setMeTag').value = s.meTag || '';
       document.getElementById('setAboutHeadline').value = s.aboutHeadline || '';
       document.getElementById('setEmail').value = s.email || '';
+      document.getElementById('setCarousel').value = (s.carousel || []).map(function (c) {
+        return c.url + (c.caption ? ' | ' + c.caption : '');
+      }).join('\n');
     }
 
     function applySettings() {
@@ -2059,6 +2307,7 @@
       s.meTag = document.getElementById('setMeTag').value.trim();
       s.aboutHeadline = document.getElementById('setAboutHeadline').value.trim();
       s.email = document.getElementById('setEmail').value.trim();
+      s.carousel = parseCarouselInput(document.getElementById('setCarousel').value);
       saveSettings(s);
       renderSettings(s);
     }
@@ -2092,6 +2341,11 @@
           if (a.textContent.indexOf('@') > -1) a.textContent = s.email;
         });
       }
+      if (s.carousel && s.carousel.length) {
+        meCarouselImages = s.carousel;
+        renderMeCarousel();
+        restartMeCarouselTimer();
+      }
     }
 
     function exportHTML() {
@@ -2108,19 +2362,18 @@
       a.remove();
     }
 
-        /* Hidden trigger 1: URL parameter ?admin=1 */
+    /* Hidden trigger 1: URL parameter ?admin=1 */
     if (window.location.search.indexOf('admin=1') > -1) {
       openSettings();
     }
 
-    /* Hidden trigger 2: triple-tap the bottom-right corner */
+    /* Hidden trigger 2: triple-tap bottom-right corner */
     (function cornerTrigger() {
       var taps = 0;
       var lastTap = 0;
       var zone = document.createElement('div');
       zone.style.cssText =
         'position:fixed;right:0;bottom:0;width:48px;height:48px;z-index:150;cursor:default;';
-      zone.title = '';
       document.body.appendChild(zone);
 
       function handleTap(e) {
