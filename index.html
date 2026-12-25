@@ -274,12 +274,12 @@
       user-select: none;
     }
 
-    .editorial-body-grid {
+        .editorial-body-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr 1fr;
       gap: 1.5rem;
       align-items: center;
-      margin-top: -1.8rem;
+      margin-top: 0.5rem;
       position: relative;
       z-index: 3;
     }
@@ -323,13 +323,24 @@
       align-items: center;
     }
 
-    .editorial-photo-frame {
-      width: 280px;
-      height: 320px;
+       .editorial-photo-frame {
+      width: 400px;
+      height: 400px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: -130px;
+    }
+
+    .editorial-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      opacity: 0.55;
+      pointer-events: none;
     }
 
     .editorial-photo-frame::before {
@@ -341,22 +352,74 @@
       opacity: 0.6;
     }
 
+       .home-avatar-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease;
+      position: relative;
+      z-index: 4;
+      border-radius: 50%;
+    }
+
+    .home-avatar-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .home-avatar-btn:hover .home-avatar {
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+      border-color: var(--accent);
+    }
+
     .home-avatar {
-      width: 240px;
-      height: 240px;
+      width: 380px;
+      height: 380px;
       border-radius: 50%;
       background: var(--surface);
-      border: 3px solid #fff;
-      box-shadow: var(--shadow-md);
+      border: 5px solid #fff;
+      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       font-family: 'Anton', Impact, sans-serif;
-      font-size: 4.5rem;
+      font-size: 6rem;
       color: var(--accent);
       position: relative;
-      z-index: 2;
+      z-index: 4;
+      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .home-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .home-avatar-btn::after {
+      content: 'View Things About Me →';
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .home-avatar-btn:hover::after {
+      opacity: 1;
     }
 
     .editorial-right {
@@ -1497,6 +1560,15 @@
         margin-top: 0.5rem;
         text-align: center;
       }
+            .editorial-photo-frame {
+        width: 280px;
+        height: 280px;
+        margin-top: 0;
+      }
+      .home-avatar {
+        width: 260px;
+        height: 260px;
+      }
       .editorial-left { align-items: center; order: 2; }
       .editorial-center { order: 1; }
       .editorial-right { align-items: center; text-align: center; order: 3; }
@@ -1521,6 +1593,15 @@
       .editorial-photo-frame { width: 220px; height: 240px; }
       .options { grid-template-columns: repeat(2, 1fr); }
     }
+          .editorial-photo-frame {
+        width: 230px;
+        height: 230px;
+      }
+      .home-avatar {
+        width: 210px;
+        height: 210px;
+        font-size: 3.2rem;
+      }
   </style>
 </head>
 <body>
@@ -1571,11 +1652,13 @@
             </p>
           </div>
 
-          <div class="editorial-center">
+                   <div class="editorial-center">
             <div class="editorial-photo-frame">
-              <div class="home-avatar reveal">
-  <img src="images/main.jpg" alt="Nashimah Najar" style="width:100%;height:100%;object-fit:cover;display:block;" />
-</div>
+              <button class="home-avatar-btn" onclick="showTab('me')" aria-label="Go to Things About Me" title="Click to open Things About Me">
+                <div class="home-avatar reveal">
+                  <img src="images/main.jpg" alt="Nashimah Najar" />
+                </div>
+              </button>
             </div>
           </div>
 
