@@ -2724,9 +2724,9 @@
     }
 
     function renderSettings(s) {
-      if (s.avatar) {
+           if (s.avatar) {
         var av = document.querySelector('.home-avatar');
-        if (av) av.innerHTML = '<img src="' + s.avatar + '" alt="Profile" style="width:100%;height:100%;object-fit:cover;" />';
+        if (av) av.innerHTML = '<img src="' + s.avatar + '" alt="Profile" style="width:100%;height:100%;object-fit:contain;" />';
         var ini = document.querySelector('.initials');
         if (ini) ini.innerHTML = '<img src="' + s.avatar + '" alt="Profile" style="width:100%;height:100%;object-fit:cover;" />';
       }
