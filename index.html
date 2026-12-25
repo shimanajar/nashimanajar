@@ -2108,12 +2108,36 @@
       a.remove();
     }
 
-    document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+        /* Hidden trigger 1: URL parameter ?admin=1 */
+    if (window.location.search.indexOf('admin=1') > -1) {
+      openSettings();
+    }
+
+    /* Hidden trigger 2: triple-tap the bottom-right corner */
+    (function cornerTrigger() {
+      var taps = 0;
+      var lastTap = 0;
+      var zone = document.createElement('div');
+      zone.style.cssText =
+        'position:fixed;right:0;bottom:0;width:48px;height:48px;z-index:150;cursor:default;';
+      zone.title = '';
+      document.body.appendChild(zone);
+
+      function handleTap(e) {
         e.preventDefault();
-        openSettings();
+        var now = Date.now();
+        if (now - lastTap > 600) taps = 0;
+        lastTap = now;
+        taps++;
+        if (taps >= 3) {
+          taps = 0;
+          openSettings();
+        }
       }
-    });
+
+      zone.addEventListener('click', handleTap);
+      zone.addEventListener('touchstart', handleTap, { passive: false });
+    })();
 
     window.addEventListener('load', function () {
       renderSettings(getSettings());
