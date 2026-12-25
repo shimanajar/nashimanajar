@@ -2232,9 +2232,13 @@
         .then(function (res) { return res.json(); })
         .then(function (data) {
           var items = (data && data.images) || [];
-          meCarouselImages = items.map(function (it) {
+                    meCarouselImages = items.map(function (it) {
+            var file = it.file || '';
+            var url = file.indexOf('carousel.images/') === 0
+              ? file
+              : CAROUSEL_FOLDER + file;
             return {
-              url: CAROUSEL_FOLDER + it.file,
+              url: url,
               caption: it.caption || ''
             };
           });
@@ -2486,6 +2490,7 @@
     }
 
     loadAudioFromManifest();
+    loadCarouselFromManifest();
 
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
