@@ -324,33 +324,31 @@
     }
 
         /* Editorial cutout sitting over the giant title */
-    .editorial-photo-frame {
-      width: 380px;
-      height: 460px;
+     .editorial-photo-frame {
+      width: 400px;
+      height: 480px;
       position: relative;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      margin-top: -110px;   /* pulls the head up over PORTFOLIO/NASHIMAH */
-      margin-bottom: -60px; /* lets shoulders tuck into the lower grid */
+      margin-top: -110px;
+      margin-bottom: -60px;
       z-index: 4;
       pointer-events: none;
     }
 
     .editorial-cutout {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
+      width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center bottom;
+      object-fit: cover;
+      object-position: center 20%;   /* adjust head height */
       display: block;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.12));
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.16));
       transition: transform 0.28s ease;
     }
 
     .editorial-cutout:hover {
-      transform: translateY(-4px);
+      transform: scale(1.02);
     }
 
     .editorial-photo-frame::before {
@@ -1584,10 +1582,12 @@
           </div>
 
                     <div class="editorial-center">
-            <div class="editorial-photo-frame">
-              <img class="editorial-cutout reveal" src="images/main.png" alt="Nashimah Najar" />
-            </div>
-          </div>
+  <div class="editorial-photo-frame">
+    <div class="editorial-oval">
+      <img class="editorial-cutout reveal" src="images/main.png" alt="Nashimah Najar" />
+    </div>
+  </div>
+</div>
 
           <div class="editorial-right">
             <div class="editorial-name">Nashimah Najar</div>
