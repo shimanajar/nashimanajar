@@ -1,1 +1,83 @@
+/* ================= Q&A AVATAR CHAT WIDGET ================= */
+#nnQaLauncher {
+  position: fixed; right: 22px; bottom: 22px; z-index: 300;
+  width: 62px; height: 62px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--surface);
+  box-shadow: var(--shadow-md); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; transition: transform .2s ease;
+}
+#nnQaLauncher:hover { transform: scale(1.07); }
+#nnQaLauncher img { width: 100%; height: 100%; object-fit: cover; }
 
+#nnQaPanel {
+  position: fixed; right: 22px; bottom: 96px; z-index: 300;
+  width: 340px; max-width: calc(100vw - 44px);
+  height: 460px; max-height: calc(100vh - 130px);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow-lg);
+  display: none; flex-direction: column; overflow: hidden;
+}
+#nnQaPanel.open { display: flex; }
+
+.nnq-head {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff; padding: .75rem .9rem;
+  display: flex; align-items: center; gap: .6rem; flex-shrink: 0;
+}
+.nnq-head img {
+  width: 38px; height: 38px; border-radius: 50%;
+  object-fit: cover; border: 2px solid rgba(255,255,255,.5);
+}
+.nnq-head .nnq-name { font-weight: 800; font-size: .85rem; }
+.nnq-head .nnq-sub { font-size: .66rem; opacity: .85; }
+.nnq-close {
+  margin-left: auto; background: transparent; border: none;
+  color: #fff; font-size: 1.1rem; cursor: pointer;
+}
+
+.nnq-body {
+  flex: 1; overflow-y: auto; padding: .8rem;
+  display: flex; flex-direction: column; gap: .55rem;
+  background: var(--bg);
+}
+.nnq-msg {
+  max-width: 84%; padding: .5rem .75rem; border-radius: 12px;
+  font-size: .82rem; line-height: 1.45; word-wrap: break-word;
+}
+.nnq-msg.bot {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.nnq-msg.user {
+  background: var(--accent); color: #fff; align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.nnq-chips {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem;
+}
+.nnq-chips button {
+  background: var(--surface); border: 1px solid var(--accent-border);
+  color: var(--accent); font-size: .72rem; font-weight: 700;
+  padding: .3rem .6rem; border-radius: 999px; cursor: pointer;
+  font-family: inherit;
+}
+.nnq-chips button:hover { background: var(--accent-soft); }
+
+.nnq-foot {
+  display: flex; gap: .4rem; padding: .6rem;
+  border-top: 1px solid var(--border); background: var(--surface);
+}
+.nnq-foot input {
+  flex: 1; padding: .5rem .7rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-family: inherit; font-size: .82rem;
+  outline: none;
+}
+.nnq-foot input:focus { border-color: var(--accent); }
+.nnq-foot button {
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 6px; padding: 0 .9rem; font-weight: 800;
+  font-size: .78rem; cursor: pointer; font-family: inherit;
+}
