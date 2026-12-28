@@ -323,8 +323,8 @@
       align-items: center;
     }
 
-        /* Editorial cutout sitting over the giant title */
-     .editorial-photo-frame {
+    /* ================= EDITORIAL OVAL PHOTO ================= */
+    .editorial-photo-frame {
       width: 400px;
       height: 480px;
       position: relative;
@@ -337,30 +337,33 @@
       pointer-events: none;
     }
 
+    /* Inner oval — 15% smaller than the frame (340×408) */
+    .editorial-oval {
+      width: 340px;
+      height: 408px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+    }
+
     .editorial-cutout {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;   /* adjust head height */
+      object-position: center 20%;
       display: block;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.16));
       transition: transform 0.28s ease;
     }
 
     .editorial-cutout:hover {
       transform: scale(1.02);
     }
-
-    .editorial-photo-frame::before {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      opacity: 0.6;
-    }
-
-       
 
     .editorial-right {
       text-align: right;
@@ -1507,6 +1510,17 @@
       .editorial-right p { max-width: 480px; margin: 0 auto; }
       .me-split,
       .career-two-col { grid-template-columns: 1fr; }
+
+      .editorial-photo-frame {
+        width: 320px;
+        height: 384px;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .editorial-oval {
+        width: 272px;
+        height: 326px;
+      }
     }
 
     @media (max-width: 820px) {
@@ -1520,8 +1534,14 @@
       .tab-btn { font-size: 0.66rem; padding: 0.35rem 0.5rem; }
       .container { padding: 0 1rem; }
       .editorial-giant-title { font-size: clamp(3.2rem, 19vw, 6rem); }
-      .home-avatar { width: 190px; height: 190px; font-size: 3.5rem; }
-      .editorial-photo-frame { width: 220px; height: 240px; }
+      .editorial-photo-frame {
+        width: 260px;
+        height: 312px;
+      }
+      .editorial-oval {
+        width: 220px;
+        height: 264px;
+      }
       .options { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -1581,13 +1601,13 @@
             </p>
           </div>
 
-                    <div class="editorial-center">
-  <div class="editorial-photo-frame">
-    <div class="editorial-oval">
-      <img class="editorial-cutout reveal" src="images/main.png" alt="Nashimah Najar" />
-    </div>
-  </div>
-</div>
+          <div class="editorial-center">
+            <div class="editorial-photo-frame">
+              <div class="editorial-oval">
+                <img class="editorial-cutout reveal" src="images/main.png" alt="Nashimah Najar" />
+              </div>
+            </div>
+          </div>
 
           <div class="editorial-right">
             <div class="editorial-name">Nashimah Najar</div>
@@ -2722,9 +2742,9 @@
     }
 
     function renderSettings(s) {
-           if (s.avatar) {
-        var av = document.querySelector('.home-avatar');
-        if (av) av.innerHTML = '<img src="' + s.avatar + '" alt="Profile" style="width:100%;height:100%;object-fit:contain;" />';
+      if (s.avatar) {
+        var av = document.querySelector('.editorial-cutout');
+        if (av) av.src = s.avatar;
         var ini = document.querySelector('.initials');
         if (ini) ini.innerHTML = '<img src="' + s.avatar + '" alt="Profile" style="width:100%;height:100%;object-fit:cover;" />';
       }
