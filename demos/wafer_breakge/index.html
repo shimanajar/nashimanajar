@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wafer Breakage · Data Entry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ===== 6 COLORFUL THEMES ===== */
+        :root, [data-theme="forest"] {
+            --bg: #f0f2f0;
+            --bg-grad: radial-gradient(circle at top left, #f7fee7 0%, #f0f2f0 60%, #dcfce7 100%);
+            --panel: #ffffff;
+            --border: #d1d5db;
+            --accent: #2c3e1f;
+            --accent-light: #4a6b32;
+            --highlight: #fef3c7;
+            --highlight-border: #d97706;
+        }
+        [data-theme="ocean"] {
+            --bg: #e0f2fe;
+            --bg-grad: radial-gradient(circle at top left, #ecfeff 0%, #e0f2fe 55%, #dbeafe 100%);
+            --panel: #ffffff;
+            --border: #7dd3fc;
+            --accent: #0c4a6e;
+            --accent-light: #0284c7;
+            --highlight: #e0f2fe;
+            --highlight-border: #0284c7;
+        }
+        [data-theme="sunset"] {
+            --bg: #ffedd5;
+            --bg-grad: radial-gradient(circle at top left, #fef9c3 0%, #ffedd5 55%, #fee2e2 100%);
+            --panel: #ffffff;
+            --border: #fdba74;
+            --accent: #7c2d12;
+            --accent-light: #ea580c;
+            --highlight: #fef3c7;
+            --highlight-border: #ea580c;
+        }
+        [data-theme="berry"] {
+            --bg: #fae8ff;
+            --bg-grad: radial-gradient(circle at top left, #fdf2f8 0%, #fae8ff 55%, #ede9fe 100%);
+            --panel: #ffffff;
+            --border: #f0abfc;
+            --accent: #581c87;
+            --accent-light: #c026d3;
+            --highlight: #fae8ff;
+            --highlight-border: #c026d3;
+        }
+        [data-theme="cyber"] {
+            --bg: #0f172a;
+            --bg-grad: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 60%, #042f2e 100%);
+            --panel: #1e293b;
+            --border: #06b6d4;
+            --accent: #0f172a;
+            --accent-light: #0891b2;
+            --highlight: #164e63;
+            --highlight-border: #22d3ee;
+        }
+        [data-theme="matcha"] {
+            --bg: #fefce8;
+            --bg-grad: radial-gradient(circle at top left, #ecfccb 0%, #fefce8 55%, #ccfbf1 100%);
+            --panel: #ffffff;
+            --border: #a3e635;
+            --accent: #14532d;
+            --accent-light: #65a30d;
+            --highlight: #ecfccb;
+            --highlight-border: #65a30d;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            background-image: var(--bg-grad);
+            color: #1f2937;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-size: 15px;
+            letter-spacing: 0.02em;
+            transition: background 0.3s ease, color 0.25s ease;
+        }
+
+        /* Cyber dark-mode overrides */
+        [data-theme="cyber"] body { color: #e2e8f0; }
+        [data-theme="cyber"] .factory-input,
+        [data-theme="cyber"] .matrix-cell,
+        [data-theme="cyber"] .settings-item,
+        [data-theme="cyber"] .kpi-card,
+        [data-theme="cyber"] .report-filter-bar input,
+        [data-theme="cyber"] .report-filter-bar select,
+        [data-theme="cyber"] .log-toolbar input,
+        [data-theme="cyber"] .settings-add-form input[type="text"] {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+        [data-theme="cyber"] .matrix-table th,
+        [data-theme="cyber"] .photo-label {
+            background: #0f172a;
+            color: #67e8f9;
+        }
+        [data-theme="cyber"] .matrix-table td { color: #e2e8f0; }
+        [data-theme="cyber"] .log-table tr:hover { background: #334155; }
+        [data-theme="cyber"] .log-table td { color: #e2e8f0; border-bottom-color: #334155; }
+        [data-theme="cyber"] .input-label,
+        [data-theme="cyber"] .kpi-label,
+        [data-theme="cyber"] .report-filter-bar label,
+        [data-theme="cyber"] .admin-toggle { color: #94a3b8; }
+        [data-theme="cyber"] .settings-add-form { background: #0f172a; }
+        [data-theme="cyber"] .kpi-value { color: #22d3ee; }
+
+        /* ===== TOP HEADER BAR ===== */
+        .app-header {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            border-bottom: 3px solid rgba(255,255,255,0.25);
+        }
+        .app-header .brand {
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.08em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .app-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .header-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 0.35rem;
+            padding: 0.35rem 0.8rem;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            transition: background 0.15s;
+        }
+        .header-btn:hover { background: rgba(255,255,255,0.28); }
+        .header-btn.active {
+            background: rgba(255,255,255,0.35);
+            border-color: rgba(255,255,255,0.6);
+        }
+        .theme-picker {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 0.35rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .theme-picker select {
+            background: transparent;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .theme-picker option { color: #1f2937; }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            padding: 0.75rem;
+            gap: 0.75rem;
+            overflow: hidden;
+        }
+
+        /* ===== MAIN VIEW (DATA ENTRY) ===== */
+        .main-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            gap: 0.75rem;
+        }
+        .top-row {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 8fr 2fr;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+        .factory-panel {
+            background: var(--panel);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: 100%;
+        }
+        .panel-header {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 0.55rem 0.9rem;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.06em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0.3rem 0.3rem 0 0;
+            flex-shrink: 0;
+        }
+        .panel-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .input-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7280;
+            margin-bottom: 0.15rem;
+            display: block;
+            letter-spacing: 0.06em;
+        }
+        .factory-input {
+            width: 100%;
+            padding: 0.45rem 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 0.35rem;
+            font-weight: 700;
+            font-size: 16px;
+            background: #fafafa;
+            color: #1f2937;
+            outline: none;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.04em;
+        }
+        .factory-input:focus {
+            border-color: var(--accent-light);
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(74,107,50,0.15);
+        }
+        .factory-input[readonly] {
+            background: #f3f4f6;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        /* ===== MATRIX — NO SCROLL BAR ===== */
+        .matrix-wrapper {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            height: 100%;
+            flex: 1;
+        }
+        .matrix-table th {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 0.3rem;
+            font-weight: 800;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            text-align: center;
+            letter-spacing: 0.06em;
+        }
+        .matrix-table td {
+            border: 1px solid var(--border);
+            padding: 0.35rem;
+            text-align: center;
+            font-size: 14px;
+        }
+        .matrix-table tbody tr { height: 1px; }
+        .matrix-cell {
+            width: 60px;
+            text-align: center;
+            padding: 0.4rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.3rem;
+            font-weight: 800;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.04em;
+            -moz-appearance: textfield;
+        }
+        .matrix-cell::-webkit-outer-spin-button,
+        .matrix-cell::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .matrix-cell:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 2px rgba(74,107,50,0.15);
+        }
+        .matrix-cell.has-val {
+            background: var(--highlight);
+            border-color: var(--highlight-border);
+            color: #92400e;
+        }
+
+        /* ===== PHOTO REFERENCE — FLEX EQUAL DISTRIBUTION ===== */
+        .photo-grid { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; }
+        .photo-card {
+            position: relative;
+            border: 2px solid var(--border);
+            border-radius: 0.4rem;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fafafa;
+            transition: border-color 0.15s;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 0;
+            min-height: 0;
+        }
+        .photo-card:hover { border-color: var(--accent-light); }
+        .photo-card img { width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; display: block; }
+        .photo-placeholder {
+            width: 100%;
+            flex: 1 1 0;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 11px;
+            font-weight: 700;
+            background: #f3f4f6;
+            letter-spacing: 0.06em;
+        }
+        .photo-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            padding: 0.2rem;
+            color: var(--accent);
+            background: #fff;
+            border-top: 1px solid var(--border);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-shrink: 0;
+            letter-spacing: 0.06em;
+        }
+
+        .btn-save {
+            background: var(--accent-light);
+            color: white;
+            font-weight: 800;
+            border-radius: 0.4rem;
+            padding: 0.5rem 1.2rem;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            transition: background 0.15s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .btn-save:hover { background: var(--accent); }
+        .btn-clear {
+            background: #e5e7eb;
+            color: #374151;
+            font-weight: 800;
+            border-radius: 0.4rem;
+            padding: 0.5rem 1.2rem;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            transition: background 0.15s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .btn-clear:hover { background: #d1d5db; }
+        .badge-total {
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+        }
+
+        /* ===== SETTINGS VIEW ===== */
+        .settings-view { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 0.75rem; overflow: hidden; }
+        .settings-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; min-height: 0; }
+        .settings-panel { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+        .settings-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0.5rem; }
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.4rem;
+            margin-bottom: 0.5rem;
+            background: #fafafa;
+        }
+        .settings-item:last-child { margin-bottom: 0; }
+        .settings-item-name {
+            font-weight: 800;
+            font-size: 14px;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .settings-item-thumb {
+            width: 48px;
+            height: 32px;
+            border-radius: 0.3rem;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: #f3f4f6;
+            flex-shrink: 0;
+        }
+        .settings-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
+        .icon-btn {
+            background: #e5e7eb;
+            border: none;
+            border-radius: 0.35rem;
+            padding: 0.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        .icon-btn:hover { background: #d1d5db; }
+        .icon-btn.danger { background: #fee2e2; color: #991b1b; }
+        .icon-btn.danger:hover { background: #fecaca; }
+        .settings-add-form {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-top: 1px solid var(--border);
+            background: #f9fafb;
+            flex-shrink: 0;
+        }
+        .settings-add-form input[type="text"] {
+            flex: 1;
+            padding: 0.45rem 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 0.35rem;
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'Courier New', Courier, monospace;
+            outline: none;
+        }
+        .settings-add-form input[type="text"]:focus { border-color: var(--accent-light); }
+        .settings-add-form input[type="file"] { font-size: 11px; font-family: 'Courier New', Courier, monospace; }
+
+        /* ===== REPORT VIEW ===== */
+        .report-view { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 0.75rem; overflow: hidden; }
+        .report-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: flex-end;
+            padding: 0.75rem 1rem;
+            background: var(--panel);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            flex-shrink: 0;
+        }
+        .report-filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.15rem; }
+        .report-filter-bar label { font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.06em; }
+        .report-filter-bar input,
+        .report-filter-bar select {
+            padding: 0.35rem 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 0.35rem;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'Courier New', Courier, monospace;
+            background: #fafafa;
+            outline: none;
+        }
+        .report-filter-bar input:focus,
+        .report-filter-bar select:focus { border-color: var(--accent-light); }
+        .report-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.75rem; min-height: 0; }
+        .report-chart-panel { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+        .report-chart-body { flex: 1; min-height: 0; padding: 0.75rem; position: relative; }
+        .report-chart-body canvas { width: 100% !important; height: 100% !important; }
+        .report-kpi-panel { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+        .report-kpi-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.75rem; min-height: 0; }
+        .kpi-card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 0.4rem;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .kpi-card .kpi-label { font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.06em; }
+        .kpi-card .kpi-value { font-size: 28px; font-weight: 900; color: var(--accent); font-family: 'Courier New', Courier, monospace; }
+
+        /* ===== LOG VIEW ===== */
+        .log-view { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 0.75rem; overflow: hidden; }
+        .log-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: var(--panel);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            flex-shrink: 0;
+        }
+        .log-toolbar .left { display: flex; gap: 0.5rem; align-items: center; }
+        .log-toolbar input {
+            padding: 0.35rem 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 0.35rem;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: 'Courier New', Courier, monospace;
+            background: #fafafa;
+            outline: none;
+            width: 200px;
+        }
+        .log-toolbar input:focus { border-color: var(--accent-light); }
+        .log-table-wrapper { flex: 1; min-height: 0; overflow: auto; background: var(--panel); border: 2px solid var(--border); border-radius: 0.5rem; }
+        .log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .log-table th {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .log-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); font-family: 'Courier New', Courier, monospace; }
+        .log-table tr:hover { background: #f3f4f6; }
+        .admin-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            color: #374151;
+        }
+        .admin-toggle input { width: 16px; height: 16px; cursor: pointer; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================= -->
+    <!-- TOP HEADER BAR                                            -->
+    <!-- ========================================================= -->
+    <header class="app-header">
+        <div class="brand">
+            <i data-lucide="factory" size="18"></i>
+            WAFER BREAKAGE · DATA ENTRY
+        </div>
+        <div class="header-actions">
+            <button id="btnEntry" class="header-btn active" onclick="switchView('entry')">DATA ENTRY</button>
+            <button id="btnLog" class="header-btn" onclick="switchView('log')">LOG</button>
+            <button id="btnReport" class="header-btn" onclick="switchView('report')">REPORT</button>
+            <button id="btnSettings" class="header-btn" onclick="switchView('settings')">SETTINGS</button>
+            <div class="theme-picker">
+                <i data-lucide="palette" size="13"></i>
+                <select id="themeSelect" onchange="changeTheme(this.value)">
+                    <option value="forest">FOREST</option>
+                    <option value="ocean">OCEAN</option>
+                    <option value="sunset">SUNSET</option>
+                    <option value="berry">BERRY</option>
+                    <option value="cyber">CYBER</option>
+                    <option value="matcha">MATCHA</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-shell">
+
+        <!-- ========================================================= -->
+        <!-- MAIN VIEW — DATA ENTRY                                    -->
+        <!-- ========================================================= -->
+        <div id="viewEntry" class="main-view">
+            <div class="top-row">
+                <!-- LEFT (80%) — MATRIX WITH INGOT NO INSIDE -->
+                <div class="factory-panel">
+                    <div class="panel-header">
+                        <span class="flex items-center gap-1.5"><i data-lucide="grid-3x3" size="16"></i> BREAKAGE MATRIX</span>
+                        <span class="badge-total" id="matrixTotalBadge">TOTAL: 0 PCS</span>
+                    </div>
+                    <div class="panel-body p-3">
+                        <div class="mb-3 p-3 bg-gray-50 border border-gray-200 rounded-lg flex-shrink-0">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div class="md:col-span-2">
+                                    <label class="input-label">INGOT NO (MAX 5 CHARS)</label>
+                                    <input type="text" id="ingotNo" maxlength="5" placeholder="1ABCD / 12345" class="factory-input text-lg" oninput="handleIngot(this)">
+                                </div>
+                                <div>
+                                    <label class="input-label">DIAMETER</label>
+                                    <input type="text" id="diameterDisplay" class="factory-input" readonly placeholder="AUTO">
+                                </div>
+                                <div>
+                                    <label class="input-label">DATE / TIME</label>
+                                    <input type="text" id="dateTimeDisplay" class="factory-input" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="matrix-wrapper">
+                            <table class="matrix-table" id="matrixTable">
+                                <thead id="matrixHead"></thead>
+                                <tbody id="matrixBody"></tbody>
+                                <tfoot id="matrixFoot"></tfoot>
+                            </table>
+                        </div>
+
+                        <div class="mt-2 flex flex-wrap gap-2 items-center justify-end flex-shrink-0">
+                            <div class="flex gap-2">
+                                <button type="button" class="btn-clear" onclick="clearMatrix()">CLEAR</button>
+                                <button type="button" class="btn-save" onclick="saveMatrix()">
+                                    <span id="saveBtnLabel">SAVE 0 PCS</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT (20%) — PHOTO REFERENCE -->
+                <div class="factory-panel">
+                    <div class="panel-header">
+                        <span class="flex items-center gap-1.5"><i data-lucide="image" size="16"></i> PHOTO REFERENCE</span>
+                        <span class="text-[11px] font-normal lowercase opacity-80">click to zoom</span>
+                    </div>
+                    <div class="panel-body p-2 min-h-0">
+                        <div class="photo-grid" id="photoGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SETTINGS VIEW                                             -->
+        <!-- ========================================================= -->
+        <div id="viewSettings" class="settings-view hidden">
+            <div class="settings-grid">
+                <div class="factory-panel settings-panel">
+                    <div class="panel-header">
+                        <span class="flex items-center gap-1.5"><i data-lucide="list" size="16"></i> BREAKAGE TYPES</span>
+                        <span class="badge-total" id="typeCountBadge">0 TYPES</span>
+                    </div>
+                    <div class="settings-list" id="typeSettingsList"></div>
+                    <form class="settings-add-form" onsubmit="addBreakageType(event)">
+                        <input type="text" id="newTypeName" placeholder="NEW TYPE NAME" maxlength="20" required>
+                        <input type="file" id="newTypeImage" accept="image/*">
+                        <button type="submit" class="btn-save" style="padding:0.45rem 0.9rem;font-size:12px;">ADD</button>
+                    </form>
+                </div>
+
+                <div class="factory-panel settings-panel">
+                    <div class="panel-header">
+                        <span class="flex items-center gap-1.5"><i data-lucide="map" size="16"></i> AREAS</span>
+                        <span class="badge-total" id="areaCountBadge">0 AREAS</span>
+                    </div>
+                    <div class="settings-list" id="areaSettingsList"></div>
+                    <form class="settings-add-form" onsubmit="addArea(event)">
+                        <input type="text" id="newAreaName" placeholder="NEW AREA NAME" maxlength="15" required>
+                        <button type="submit" class="btn-save" style="padding:0.45rem 0.9rem;font-size:12px;">ADD</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- REPORT VIEW — STATISTICS                                  -->
+        <!-- ========================================================= -->
+        <div id="viewReport" class="report-view hidden">
+            <div class="report-filter-bar">
+                <div class="filter-group">
+                    <label>FROM</label>
+                    <input type="date" id="reportFrom" onchange="renderReport()">
+                </div>
+                <div class="filter-group">
+                    <label>TO</label>
+                    <input type="date" id="reportTo" onchange="renderReport()">
+                </div>
+                <div class="filter-group">
+                    <label>AREA</label>
+                    <select id="reportArea" onchange="renderReport()"><option value="ALL">ALL</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>TYPE</label>
+                    <select id="reportType" onchange="renderReport()"><option value="ALL">ALL</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>INGOT</label>
+                    <input type="text" id="reportIngot" placeholder="SEARCH..." oninput="renderReport()">
+                </div>
+                <div style="flex:1"></div>
+                <button class="btn-save" onclick="exportReportCSV()" style="padding:0.45rem 0.9rem;font-size:12px;">
+                    <i data-lucide="download" size="12" style="display:inline;vertical-align:middle;"></i> EXPORT CSV
+                </button>
+            </div>
+
+            <div class="report-grid">
+                <div class="factory-panel report-kpi-panel">
+                    <div class="panel-header">
+                        <span class="flex items-center gap-1.5"><i data-lucide="bar-chart-2" size="16"></i> SUMMARY</span>
+                    </div>
+                    <div class="report-kpi-grid">
+                        <div class="kpi-card"><span class="kpi-label">TOTAL PCS</span><span class="kpi-value" id="kpiTotal">0</span></div>
+                        <div class="kpi-card"><span class="kpi-label">RECORDS</span><span class="kpi-value" id="kpiRecords">0</span></div>
+                        <div class="kpi-card"><span class="kpi-label">TOP AREA</span><span class="kpi-value" id="kpiTopArea" style="font-size:18px;">-</span></div>
+                        <div class="kpi-card"><span class="kpi-label">TOP TYPE</span><span class="kpi-value" id="kpiTopType" style="font-size:18px;">-</span></div>
+                    </div>
+                </div>
+
+                <div class="factory-panel report-chart-panel">
+                    <div class="panel-header"><span class="flex items-center gap-1.5"><i data-lucide="map" size="16"></i> BY AREA</span></div>
+                    <div class="report-chart-body"><canvas id="chartArea"></canvas></div>
+                </div>
+
+                <div class="factory-panel report-chart-panel">
+                    <div class="panel-header"><span class="flex items-center gap-1.5"><i data-lucide="list" size="16"></i> BY TYPE</span></div>
+                    <div class="report-chart-body"><canvas id="chartType"></canvas></div>
+                </div>
+
+                <div class="factory-panel report-chart-panel">
+                    <div class="panel-header"><span class="flex items-center gap-1.5"><i data-lucide="trending-up" size="16"></i> MONTHLY TREND</span></div>
+                    <div class="report-chart-body"><canvas id="chartTrend"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- LOG VIEW — ALL SAVED DATA                                 -->
+        <!-- ========================================================= -->
+        <div id="viewLog" class="log-view hidden">
+            <div class="log-toolbar">
+                <div class="left">
+                    <input type="text" id="logSearch" placeholder="SEARCH INGOT / TYPE / AREA..." oninput="renderLog()">
+                    <label class="admin-toggle">
+                        <input type="checkbox" id="adminModeToggle" onchange="renderLog()">
+                        ADMIN MODE
+                    </label>
+                </div>
+                <button class="btn-save" onclick="exportLogCSV()" style="padding:0.45rem 0.9rem;font-size:12px;">
+                    <i data-lucide="download" size="12" style="display:inline;vertical-align:middle;"></i> EXPORT CSV
+                </button>
+            </div>
+
+            <div class="log-table-wrapper">
+                <table class="log-table" id="logTable">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>TIME</th>
+                            <th>INGOT</th>
+                            <th>DIAMETER</th>
+                            <th>TYPE</th>
+                            <th>AREA</th>
+                            <th>QTY</th>
+                            <th class="admin-col hidden">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PHOTO ZOOM OVERLAY -->
+    <div id="zoomOverlay" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4" onclick="closeZoom()">
+        <div class="bg-white rounded-lg p-4 max-w-xl w-full" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-2">
+                <span id="zoomTitle" class="font-black text-base text-gray-800"></span>
+                <button onclick="closeZoom()" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" size="20"></i></button>
+            </div>
+            <img id="zoomImg" src="" alt="Defect" class="w-full max-h-[70vh] object-contain rounded bg-gray-100">
+        </div>
+    </div>
+
+    <script>
+        // ==================== THEME SWITCHER ====================
+        function changeTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('selectedTheme', theme);
+        }
+
+        // ==================== STATE ====================
+        let AREAS = ['AREA 1', 'AREA 2', 'AREA 3', 'AREA 4', 'AREA 5'];
+
+        let breakageTypes = [
+            { id: 1, type_name: 'TYPE 1', image_path: 'https://placehold.co/120x68/e2e8f0/64748b?text=TYPE+1' },
+            { id: 2, type_name: 'TYPE 2', image_path: 'https://placehold.co/120x68/fee2e2/991b1b?text=TYPE+2' },
+            { id: 3, type_name: 'TYPE 3', image_path: 'https://placehold.co/120x68/fef3c7/92400e?text=TYPE+3' },
+            { id: 4, type_name: 'TYPE 4', image_path: 'https://placehold.co/120x68/fecaca/7f1d1d?text=TYPE+4' },
+            { id: 5, type_name: 'TYPE 5', image_path: '' },
+            { id: 6, type_name: 'TYPE 6', image_path: '' },
+            { id: 7, type_name: 'TYPE 7', image_path: '' },
+        ];
+
+        let savedRecords = [
+            { date: '2025-01-10', time: '08:15', ingot: '1ABCD', diameter: '200MM', type: 'TYPE 1', area: 'AREA 1', qty: 3 },
+            { date: '2025-01-10', time: '09:30', ingot: '12345', diameter: '150MM', type: 'TYPE 2', area: 'AREA 2', qty: 1 },
+            { date: '2025-01-09', time: '14:20', ingot: '2BCDE', diameter: '200MM', type: 'TYPE 3', area: 'AREA 3', qty: 2 },
+            { date: '2025-02-09', time: '11:05', ingot: '12345', diameter: '150MM', type: 'TYPE 4', area: 'AREA 4', qty: 4 },
+            { date: '2025-02-08', time: '16:45', ingot: '3CDEF', diameter: '200MM', type: 'TYPE 5', area: 'AREA 5', qty: 1 },
+            { date: '2025-03-08', time: '10:10', ingot: '67890', diameter: '150MM', type: 'TYPE 1', area: 'AREA 2', qty: 2 },
+            { date: '2025-03-15', time: '11:20', ingot: '1ABCD', diameter: '200MM', type: 'TYPE 2', area: 'AREA 1', qty: 5 },
+            { date: '2025-04-02', time: '09:00', ingot: '12345', diameter: '150MM', type: 'TYPE 3', area: 'AREA 3', qty: 2 },
+        ];
+
+        let currentView = 'entry';
+        let pendingTypePhotoId = 0;
+        let chartArea = null, chartType = null, chartTrend = null;
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('selectedTheme') || 'forest';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeSelect').value = savedTheme;
+
+            updateDateTime();
+            renderAll();
+            initReportFilters();
+            lucide.createIcons();
+        });
+
+        function renderAll() {
+            renderMatrix();
+            renderPhotoGrid();
+            renderSettingsTypes();
+            renderSettingsAreas();
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const h = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('dateTimeDisplay').value = `${y}-${m}-${d} ${h}:${min}`;
+        }
+
+        // ==================== VIEW SWITCHING ====================
+        function switchView(view) {
+            currentView = view;
+            document.getElementById('viewEntry').classList.toggle('hidden', view !== 'entry');
+            document.getElementById('viewSettings').classList.toggle('hidden', view !== 'settings');
+            document.getElementById('viewReport').classList.toggle('hidden', view !== 'report');
+            document.getElementById('viewLog').classList.toggle('hidden', view !== 'log');
+
+            document.getElementById('btnEntry').classList.toggle('active', view === 'entry');
+            document.getElementById('btnSettings').classList.toggle('active', view === 'settings');
+            document.getElementById('btnReport').classList.toggle('active', view === 'report');
+            document.getElementById('btnLog').classList.toggle('active', view === 'log');
+
+            if (view === 'settings') { renderSettingsTypes(); renderSettingsAreas(); }
+            if (view === 'report') { initReportFilters(); renderReport(); }
+            if (view === 'log') { renderLog(); }
+            lucide.createIcons();
+        }
+
+        // ==================== INGOT HANDLING ====================
+        function detectDiameter(val) {
+            if (/^[0-9][A-Z]{4}$/.test(val)) return '200MM';
+            if (/^[0-9]{5}$/.test(val)) return '150MM';
+            return null;
+        }
+
+        function handleIngot(input) {
+            input.value = input.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+            const val = input.value.trim();
+            const diam = detectDiameter(val);
+            document.getElementById('diameterDisplay').value = diam || '';
+            fetchExistingIngotData(val);
+        }
+
+        function fetchExistingIngotData(ingot) {
+            if (!ingot) return;
+            const existing = savedRecords.filter(r => r.ingot === ingot);
+            if (existing.length === 0) return;
+
+            document.querySelectorAll('.matrix-cell').forEach(inp => { inp.value = 0; });
+
+            const map = {};
+            existing.forEach(r => {
+                const key = `${r.type}|${r.area}`;
+                map[key] = (map[key] || 0) + r.qty;
+            });
+
+            document.querySelectorAll('.matrix-cell').forEach(inp => {
+                const key = `${inp.dataset.type}|${inp.dataset.area}`;
+                if (map[key]) inp.value = map[key];
+            });
+            recalcMatrix();
+
+            window.originalIngotData = { ingot: ingot, records: existing.map(r => ({ ...r })) };
+            alert(`ℹ️ Data found for ingot ${ingot}. Matrix loaded. Edit and save to update.`);
+        }
+
+        // ==================== MATRIX ====================
+        function renderMatrix() {
+            const head = document.getElementById('matrixHead');
+            const tbody = document.getElementById('matrixBody');
+            const foot = document.getElementById('matrixFoot');
+
+            head.innerHTML = `<tr>
+                <th class="text-left min-w-[120px]">TYPE</th>
+                ${AREAS.map(a => `<th>${a}</th>`).join('')}
+                <th>TOTAL</th>
+            </tr>`;
+
+            tbody.innerHTML = '';
+            breakageTypes.forEach((t, rIdx) => {
+                const tr = document.createElement('tr');
+                let cells = `<td class="text-left font-bold text-gray-700 px-3 text-sm">${t.type_name}</td>`;
+                AREAS.forEach((area, cIdx) => {
+                    cells += `<td><input type="text" inputmode="numeric" pattern="[0-9]*" value="0" data-type="${t.type_name}" data-area="${area}" data-row="${rIdx}" data-col="${cIdx}" class="matrix-cell" oninput="handleCellInput(this)" onfocus="this.select()"></td>`;
+                });
+                cells += `<td class="font-black text-gray-800 text-base" id="rowTotal_${rIdx}">0</td>`;
+                tr.innerHTML = cells;
+                tbody.appendChild(tr);
+            });
+
+            foot.innerHTML = `<tr class="bg-slate-50 font-black">
+                <td class="text-left px-2 text-sm">AREA TOTAL</td>
+                ${AREAS.map((a, i) => `<td id="areaTotal_${i}">0</td>`).join('')}
+                <td id="grandTotalCell" class="text-red-700">0</td>
+            </tr>`;
+
+            recalcMatrix();
+        }
+
+        function handleCellInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            recalcMatrix();
+        }
+
+        function recalcMatrix() {
+            const colTotals = Array(AREAS.length).fill(0);
+            const rowTotals = {};
+            let grand = 0;
+
+            document.querySelectorAll('.matrix-cell').forEach(inp => {
+                const qty = Math.max(0, parseInt(inp.value) || 0);
+                const r = inp.dataset.row;
+                const c = parseInt(inp.dataset.col);
+                inp.classList.remove('has-val');
+                if (qty > 0) inp.classList.add('has-val');
+                rowTotals[r] = (rowTotals[r] || 0) + qty;
+                colTotals[c] += qty;
+                grand += qty;
+            });
+
+            Object.keys(rowTotals).forEach(r => {
+                const el = document.getElementById(`rowTotal_${r}`);
+                if (el) el.innerText = rowTotals[r];
+            });
+            colTotals.forEach((sum, idx) => {
+                const el = document.getElementById(`areaTotal_${idx}`);
+                if (el) el.innerText = sum;
+            });
+            document.getElementById('grandTotalCell').innerText = grand;
+            document.getElementById('matrixTotalBadge').innerText = `TOTAL: ${grand} PCS`;
+            document.getElementById('saveBtnLabel').innerText = `SAVE ${grand} PCS`;
+        }
+
+        function clearMatrix() {
+            document.querySelectorAll('.matrix-cell').forEach(inp => { inp.value = 0; });
+            recalcMatrix();
+            window.originalIngotData = null;
+        }
+
+        function saveMatrix() {
+            const cells = [];
+            document.querySelectorAll('.matrix-cell').forEach(inp => {
+                const qty = parseInt(inp.value) || 0;
+                if (qty > 0) cells.push({ type: inp.dataset.type, area: inp.dataset.area, qty });
+            });
+            if (cells.length === 0) {
+                alert('Please enter at least 1 defect quantity in the matrix.');
+                return;
+            }
+
+            const ingot = document.getElementById('ingotNo').value.trim();
+            const diam = detectDiameter(ingot);
+            if (!ingot || diam === null) {
+                alert('❌ Please enter a valid 5-character Ingot No. (1ABCD = 200MM, 12345 = 150MM)');
+                return;
+            }
+
+            if (window.originalIngotData && window.originalIngotData.ingot === ingot) {
+                const origMap = {};
+                window.originalIngotData.records.forEach(r => {
+                    const key = `${r.type}|${r.area}`;
+                    origMap[key] = (origMap[key] || 0) + r.qty;
+                });
+                const newMap = {};
+                cells.forEach(c => {
+                    const key = `${c.type}|${c.area}`;
+                    newMap[key] = (newMap[key] || 0) + c.qty;
+                });
+
+                const allKeys = new Set([...Object.keys(origMap), ...Object.keys(newMap)]);
+                let changed = false;
+                for (const k of allKeys) {
+                    if ((origMap[k] || 0) !== (newMap[k] || 0)) { changed = true; break; }
+                }
+
+                if (changed) {
+                    if (!confirm(`Data for ingot ${ingot} already exists. Do you want to UPDATE it?`)) return;
+                    savedRecords = savedRecords.filter(r => r.ingot !== ingot);
+                } else {
+                    alert('No changes detected. Nothing to save.');
+                    return;
+                }
+            }
+
+            const now = new Date();
+            const dateStr = now.toISOString().slice(0, 10);
+            const timeStr = now.toTimeString().slice(0, 5);
+
+            let totalPcs = 0;
+            cells.forEach(cell => {
+                totalPcs += cell.qty;
+                savedRecords.push({
+                    date: dateStr,
+                    time: timeStr,
+                    ingot: ingot.toUpperCase(),
+                    diameter: diam,
+                    type: cell.type.toUpperCase(),
+                    area: cell.area.toUpperCase(),
+                    qty: cell.qty
+                });
+            });
+
+            alert(`✅ Saved ${totalPcs} PCS (${cells.length} row(s)).`);
+            clearMatrix();
+            window.originalIngotData = null;
+        }
+
+        // ==================== PHOTO GRID ====================
+        function renderPhotoGrid() {
+            const grid = document.getElementById('photoGrid');
+            grid.innerHTML = '';
+
+            breakageTypes.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+                card.dataset.title = t.type_name;
+                card.dataset.img = t.image_path || '';
+
+                const visual = t.image_path
+                    ? `<img src="${t.image_path}" alt="${t.type_name}">`
+                    : `<div class="photo-placeholder">NO PHOTO</div>`;
+
+                card.innerHTML = `${visual}<span class="photo-label">${t.type_name}</span>`;
+
+                card.addEventListener('click', () => {
+                    if (!card.dataset.img) return;
+                    document.getElementById('zoomTitle').textContent = card.dataset.title;
+                    document.getElementById('zoomImg').src = card.dataset.img;
+                    const ov = document.getElementById('zoomOverlay');
+                    ov.classList.remove('hidden');
+                    ov.classList.add('flex');
+                });
+
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function closeZoom() {
+            const ov = document.getElementById('zoomOverlay');
+            ov.classList.add('hidden');
+            ov.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeZoom();
+        });
+
+        // ==================== SETTINGS: BREAKAGE TYPES ====================
+        function renderSettingsTypes() {
+            const list = document.getElementById('typeSettingsList');
+            document.getElementById('typeCountBadge').innerText = `${breakageTypes.length} TYPES`;
+
+            list.innerHTML = '';
+            if (breakageTypes.length === 0) {
+                list.innerHTML = `<div class="text-gray-400 text-sm p-3">No breakage types yet. Add one below.</div>`;
+                return;
+            }
+
+            breakageTypes.forEach(t => {
+                const item = document.createElement('div');
+                item.className = 'settings-item';
+
+                const thumb = t.image_path
+                    ? `<img class="settings-item-thumb" src="${t.image_path}" alt="">`
+                    : `<div class="settings-item-thumb"></div>`;
+
+                item.innerHTML = `
+                    ${thumb}
+                    <span class="settings-item-name">${t.type_name}</span>
+                    <div class="settings-item-actions">
+                        <button class="icon-btn" onclick="triggerTypePhotoUpload(${t.id})" title="Upload photo">
+                            <i data-lucide="camera" size="14"></i>
+                        </button>
+                        <button class="icon-btn danger" onclick="deleteBreakageType(${t.id})" title="Delete">
+                            <i data-lucide="trash-2" size="14"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function triggerTypePhotoUpload(id) {
+            pendingTypePhotoId = id;
+            const inp = document.createElement('input');
+            inp.type = 'file';
+            inp.accept = 'image/*';
+            inp.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const t = breakageTypes.find(t => t.id === pendingTypePhotoId);
+                    if (t) {
+                        t.image_path = ev.target.result;
+                        renderSettingsTypes();
+                        renderPhotoGrid();
+                    }
+                };
+                reader.readAsDataURL(file);
+            };
+            inp.click();
+        }
+
+        function addBreakageType(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newTypeName');
+            const fileInput = document.getElementById('newTypeImage');
+            const name = nameInput.value.trim().toUpperCase();
+            if (!name) return;
+            if (breakageTypes.some(t => t.type_name === name)) {
+                alert('That breakage type already exists.');
+                return;
+            }
+
+            const newId = Math.max(...breakageTypes.map(t => t.id), 0) + 1;
+
+            const addType = (imagePath) => {
+                breakageTypes.push({ id: newId, type_name: name, image_path: imagePath });
+                nameInput.value = '';
+                fileInput.value = '';
+                renderMatrix();
+                renderPhotoGrid();
+                renderSettingsTypes();
+            };
+
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => addType(ev.target.result);
+                reader.readAsDataURL(file);
+            } else {
+                addType('');
+            }
+        }
+
+        function deleteBreakageType(id) {
+            if (!confirm('Delete this breakage type? Records using it will keep their saved data.')) return;
+            breakageTypes = breakageTypes.filter(t => t.id !== id);
+            renderMatrix();
+            renderPhotoGrid();
+            renderSettingsTypes();
+        }
+
+        // ==================== SETTINGS: AREAS ====================
+        function renderSettingsAreas() {
+            const list = document.getElementById('areaSettingsList');
+            document.getElementById('areaCountBadge').innerText = `${AREAS.length} AREAS`;
+
+            list.innerHTML = '';
+            if (AREAS.length === 0) {
+                list.innerHTML = `<div class="text-gray-400 text-sm p-3">No areas yet. Add one below.</div>`;
+                return;
+            }
+
+            AREAS.forEach((a, idx) => {
+                const item = document.createElement('div');
+                item.className = 'settings-item';
+                item.innerHTML = `
+                    <span class="settings-item-name">${a}</span>
+                    <div class="settings-item-actions">
+                        <button class="icon-btn danger" onclick="deleteArea(${idx})" title="Delete">
+                            <i data-lucide="trash-2" size="14"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function addArea(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newAreaName');
+            const name = nameInput.value.trim().toUpperCase();
+            if (!name) return;
+            if (AREAS.includes(name)) {
+                alert('That area already exists.');
+                return;
+            }
+            AREAS.push(name);
+            nameInput.value = '';
+            renderMatrix();
+            renderSettingsAreas();
+        }
+
+        function deleteArea(idx) {
+            if (AREAS.length <= 1) {
+                alert('At least one area is required.');
+                return;
+            }
+            if (!confirm(`Delete area "${AREAS[idx]}"?`)) return;
+            AREAS.splice(idx, 1);
+            renderMatrix();
+            renderSettingsAreas();
+        }
+
+        // ==================== REPORT VIEW ====================
+        function initReportFilters() {
+            const areaSel = document.getElementById('reportArea');
+            const typeSel = document.getElementById('reportType');
+
+            const currentArea = areaSel.value;
+            areaSel.innerHTML = '<option value="ALL">ALL</option>' + AREAS.map(a => `<option value="${a}">${a}</option>`).join('');
+            areaSel.value = currentArea && (currentArea === 'ALL' || AREAS.includes(currentArea)) ? currentArea : 'ALL';
+
+            const currentType = typeSel.value;
+            typeSel.innerHTML = '<option value="ALL">ALL</option>' + breakageTypes.map(t => `<option value="${t.type_name}">${t.type_name}</option>`).join('');
+            typeSel.value = currentType && (currentType === 'ALL' || breakageTypes.some(t => t.type_name === currentType)) ? currentType : 'ALL';
+        }
+
+        function getReportData() {
+            const from = document.getElementById('reportFrom').value;
+            const to = document.getElementById('reportTo').value;
+            const area = document.getElementById('reportArea').value;
+            const type = document.getElementById('reportType').value;
+            const ingot = document.getElementById('reportIngot').value.trim().toUpperCase();
+
+            return savedRecords.filter(r => {
+                if (from && r.date < from) return false;
+                if (to && r.date > to) return false;
+                if (area !== 'ALL' && r.area !== area) return false;
+                if (type !== 'ALL' && r.type !== type) return false;
+                if (ingot && !r.ingot.includes(ingot)) return false;
+                return true;
+            });
+        }
+
+        function renderReport() {
+            const data = getReportData();
+
+            const totalPcs = data.reduce((s, r) => s + r.qty, 0);
+            const records = data.length;
+            const areaMap = {};
+            data.forEach(r => { areaMap[r.area] = (areaMap[r.area] || 0) + r.qty; });
+            const topArea = Object.entries(areaMap).sort((a, b) => b[1] - a[1])[0];
+            const typeMap = {};
+            data.forEach(r => { typeMap[r.type] = (typeMap[r.type] || 0) + r.qty; });
+            const topType = Object.entries(typeMap).sort((a, b) => b[1] - a[1])[0];
+
+            document.getElementById('kpiTotal').innerText = totalPcs;
+            document.getElementById('kpiRecords').innerText = records;
+            document.getElementById('kpiTopArea').innerText = topArea ? `${topArea[0]}` : '-';
+            document.getElementById('kpiTopType').innerText = topType ? `${topType[0]}` : '-';
+
+            if (chartArea) chartArea.destroy();
+            const areaLabels = AREAS.filter(a => areaMap[a] !== undefined);
+            chartArea = new Chart(document.getElementById('chartArea'), {
+                type: 'bar',
+                data: {
+                    labels: areaLabels,
+                    datasets: [{ label: 'PCS', data: areaLabels.map(a => areaMap[a] || 0), backgroundColor: '#4a6b32' }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            if (chartType) chartType.destroy();
+            const typeLabels = breakageTypes.map(t => t.type_name).filter(t => typeMap[t] !== undefined);
+            chartType = new Chart(document.getElementById('chartType'), {
+                type: 'bar',
+                data: {
+                    labels: typeLabels,
+                    datasets: [{ label: 'PCS', data: typeLabels.map(t => typeMap[t] || 0), backgroundColor: '#ef4444' }]
+                },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+            });
+
+            if (chartTrend) chartTrend.destroy();
+            const trendMap = {};
+            data.forEach(r => {
+                const month = r.date.slice(0, 7);
+                trendMap[month] = (trendMap[month] || 0) + r.qty;
+            });
+            const trendLabels = Object.keys(trendMap).sort();
+            chartTrend = new Chart(document.getElementById('chartTrend'), {
+                type: 'line',
+                data: {
+                    labels: trendLabels,
+                    datasets: [{
+                        label: 'TOTAL PCS',
+                        data: trendLabels.map(d => trendMap[d]),
+                        borderColor: '#2c3e1f',
+                        backgroundColor: 'rgba(74,107,50,0.12)',
+                        fill: true,
+                        tension: 0.25
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        function exportReportCSV() {
+            const data = getReportData();
+            const headers = ['DATE', 'TIME', 'INGOT', 'DIAMETER', 'TYPE', 'AREA', 'QTY'];
+            const rows = data.map(r => [r.date, r.time, r.ingot, r.diameter, r.type, r.area, r.qty]);
+            downloadCSV([headers, ...rows], 'wafer_breakage_report.csv');
+        }
+
+        // ==================== LOG VIEW ====================
+        function renderLog() {
+            const admin = document.getElementById('adminModeToggle').checked;
+            document.querySelectorAll('.admin-col').forEach(el => el.classList.toggle('hidden', !admin));
+
+            const q = document.getElementById('logSearch').value.trim().toUpperCase();
+            let filtered = savedRecords.slice();
+            if (q) {
+                filtered = filtered.filter(r =>
+                    r.ingot.includes(q) || r.type.includes(q) || r.area.includes(q)
+                );
+            }
+
+            filtered.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+
+            const tbody = document.getElementById('logBody');
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${admin ? 8 : 7}" style="text-align:center;padding:2rem;color:#9ca3af;">NO RECORDS FOUND.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${r.date}</td>
+                    <td>${r.time}</td>
+                    <td style="font-weight:800;">${r.ingot}</td>
+                    <td>${r.diameter}</td>
+                    <td>${r.type}</td>
+                    <td>${r.area}</td>
+                    <td style="font-weight:800;">${r.qty}</td>
+                    <td class="admin-col ${admin ? '' : 'hidden'}">
+                        <button onclick="deleteLogRecord(${savedRecords.indexOf(r)})" class="icon-btn danger" title="Delete">
+                            <i data-lucide="trash-2" size="14"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        function deleteLogRecord(idx) {
+            if (!confirm('Delete this record permanently?')) return;
+            savedRecords.splice(idx, 1);
+            renderLog();
+        }
+
+        function exportLogCSV() {
+            const headers = ['DATE', 'TIME', 'INGOT', 'DIAMETER', 'TYPE', 'AREA', 'QTY'];
+            const rows = savedRecords.map(r => [r.date, r.time, r.ingot, r.diameter, r.type, r.area, r.qty]);
+            downloadCSV([headers, ...rows], 'wafer_breakage_log.csv');
+        }
+
+        // ==================== CSV DOWNLOAD HELPER ====================
+        function downloadCSV(data, filename) {
+            const csv = data.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+    </script>
+</body>
+</html>
