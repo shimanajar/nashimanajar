@@ -766,11 +766,36 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.5rem;
+      gap: 1.2rem;
       align-items: center;
+      justify-items: center;
+      text-align: center;
       padding-bottom: 2.2rem;
       border-bottom: 1px solid var(--border);
       margin-bottom: 2.2rem;
+    }
+
+    .about-text {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 720px;
+      text-align: center;
+    }
+
+    h1.hero-name,
+    .hero-role,
+    .hero-headline,
+    .badge {
+      text-align: center;
+      justify-content: center;
     }
     
     .badge {
@@ -839,12 +864,7 @@
     }
     @keyframes blink { 50% { opacity: 0; } }
 
-    .about-text p {
-      margin-top: 0.8rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 560px;
-    }
+
 
     .profile-card {
       width: 250px;
