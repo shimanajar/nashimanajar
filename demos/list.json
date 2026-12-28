@@ -20,7 +20,7 @@
       "outcome": "Centralised traceability & reliable outcomes",
       "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
       "demoUrl": "demos/wafer-chip/index.html",
-      "codeUrl": "https://github.com/shimanajar/ncp-management-system"
+      "codeUrl": "https://github.com/shimanajar/wafer-chip-demo"
     },
     {
       "num": "PROJECT 03",
