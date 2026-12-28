@@ -1549,6 +1549,7 @@
       .options { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+  <link rel="stylesheet" href="chat/widget.css">
 </head>
 <body>
 
@@ -2766,6 +2767,28 @@
 
     
   </script>
+<!-- ============ Q&A AVATAR CHAT (floating popup, all tabs) ============ -->
+<div id="nnQaLauncher" onclick="nnqToggle()" aria-label="Ask about Nashimah">
+  <img src="images/main.png" alt="Nashimah" />
+</div>
 
+<div id="nnQaPanel" role="dialog" aria-label="Q&A">
+  <div class="nnq-head">
+    <img src="images/main.png" alt="Nashimah" />
+    <div>
+      <div class="nnq-name">Ask about Nashimah</div>
+      <div class="nnq-sub">Simple Q&A · instant answers</div>
+    </div>
+    <button class="nnq-close" onclick="nnqToggle()">✕</button>
+  </div>
+  <div class="nnq-body" id="nnqBody"></div>
+  <div class="nnq-foot">
+    <input id="nnqInput" type="text" placeholder="Where are you from?"
+           onkeydown="if(event.key==='Enter') nnqSend()" />
+    <button onclick="nnqSend()">Ask</button>
+  </div>
+</div>
+
+<script src="chat/widget.js"></script>
 </body>
 </html>
