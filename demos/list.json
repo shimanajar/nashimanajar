@@ -13,11 +13,11 @@
     },
     {
       "num": "PROJECT 02",
-      "badge": "Demo Available",
-      "title": "NCP Management System",
-      "meta": "Quality Workflow Digitalisation",
-      "description": "Web-based non-conformance management application with database workflows, corrective/preventive action tracking, automated PDF memo generation and role-based access concepts.",
-      "outcome": "Digital non-conformance workflow",
+      "badge": "Live Demo",
+      "title": "Wafer Chip",
+      "meta": "Wafer Chip Mapping Tool",
+      "description": "The system records where chips are located on a wafer during semiconductor manufacturing inspection",
+      "outcome": "Centralised traceability & reliable outcomes",
       "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
       "demoUrl": "",
       "codeUrl": "https://github.com/shimanajar/ncp-management-system"
