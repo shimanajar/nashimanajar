@@ -1,0 +1,48 @@
+{
+  "projects": [
+    {
+      "num": "PROJECT 01",
+      "badge": "Live Demo",
+      "title": "Wafer Breakage · Data Entry System",
+      "meta": "Manufacturing Digitalisation",
+      "description": "A web-based wafer breakage tracking system with an interactive defect matrix, auto diameter detection, photo reference library, live KPI dashboards, and CSV export across 6 colour themes.",
+      "outcome": "Centralised traceability & trend visibility",
+      "tech": ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
+      "demoUrl": "demos/wafer-breakage/index.html",
+      "codeUrl": "https://github.com/shimanajar/wafer-breakage-demo"
+    },
+    {
+      "num": "PROJECT 02",
+      "badge": "Demo Available",
+      "title": "NCP Management System",
+      "meta": "Quality Workflow Digitalisation",
+      "description": "Web-based non-conformance management application with database workflows, corrective/preventive action tracking, automated PDF memo generation and role-based access concepts.",
+      "outcome": "Digital non-conformance workflow",
+      "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+      "demoUrl": "",
+      "codeUrl": "https://github.com/shimanajar/ncp-management-system"
+    },
+    {
+      "num": "PROJECT 03",
+      "badge": "Power BI · Excel · SPC",
+      "title": "Manufacturing SPC Analytics",
+      "meta": "Process Monitoring",
+      "description": "Analytical dashboards for manufacturing quality data using SPC concepts, machine-level, order-level and parameter-level performance monitoring.",
+      "outcome": "Process performance visibility",
+      "tech": ["Power BI", "Excel", "SPC", "DAX"],
+      "demoUrl": "",
+      "codeUrl": "https://github.com/shimanajar/spc-analytics"
+    },
+    {
+      "num": "PROJECT 04",
+      "badge": "Excel · Automation",
+      "title": "Quality Report Enhancement",
+      "meta": "Reporting Automation",
+      "description": "Enhanced quality reporting processes in Microsoft Excel, reducing report-generation time by approximately 80%.",
+      "outcome": "~80% reduction in report-generation time",
+      "tech": ["Excel", "Automation"],
+      "demoUrl": "",
+      "codeUrl": "https://github.com/shimanajar/quality-report"
+    }
+  ]
+}
