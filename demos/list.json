@@ -19,7 +19,7 @@
       "description": "The system records where chips are located on a wafer during semiconductor manufacturing inspection",
       "outcome": "Centralised traceability & reliable outcomes",
       "tech": ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-      "demoUrl": "",
+      "demoUrl": "demos/wafer-chip/index.html",
       "codeUrl": "https://github.com/shimanajar/ncp-management-system"
     },
     {
