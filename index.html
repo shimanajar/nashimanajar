@@ -152,14 +152,15 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.45rem 0.68rem;
+      letter-spacing: 0.04em;
+      padding: 0.42rem 0.62rem;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .tab-btn:hover { color: var(--accent); background: var(--accent-soft); }
@@ -337,7 +338,6 @@
       pointer-events: none;
     }
 
-    /* Inner oval — 15% smaller than the frame (340×408) */
     .editorial-oval {
       width: 340px;
       height: 408px;
@@ -762,7 +762,7 @@
       border-radius: 999px;
     }
 
-    /* ================= Professional Development TAB ================= */
+    /* ================= PROFESSIONAL DEVELOPMENT TAB ================= */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -797,7 +797,7 @@
       text-align: center;
       justify-content: center;
     }
-    
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -863,57 +863,6 @@
       animation: blink 0.9s steps(1) infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-
-
-
-    .profile-card {
-      width: 250px;
-      margin: 0 auto;
-      padding: 1.6rem 1.2rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .profile-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--accent);
-    }
-
-    .initials {
-      width: 80px; height: 80px;
-      margin: 0.4rem auto 0.9rem;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-family: 'Anton', Impact, sans-serif;
-      font-size: 1.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .profile-card h3 { color: var(--text); font-size: 1rem; }
-    .profile-card p { color: var(--muted); font-size: 0.75rem; margin-top: 0.2rem; }
-
-    .profile-stats {
-      margin-top: 1.1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-    }
-
-    .profile-stats strong { display: block; color: var(--accent); font-size: 0.92rem; }
-    .profile-stats span { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
     .career-two-col {
       display: grid;
@@ -1572,7 +1521,7 @@
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 
-  <!-- TOPBAR WITH 6 TABS -->
+  <!-- TOPBAR WITH 8 TABS -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#" onclick="showTab('home'); return false;">
@@ -1584,8 +1533,10 @@
           <li><button class="tab-btn active" data-tab="home" onclick="showTab('home')">Home</button></li>
           <li><button class="tab-btn" data-tab="me" onclick="showTab('me')">Things About Me</button></li>
           <li><button class="tab-btn" data-tab="career" onclick="showTab('career')">Professional Development</button></li>
+          <li><button class="tab-btn" data-tab="education" onclick="showTab('education')">Education</button></li>
           <li><button class="tab-btn" data-tab="projects" onclick="showTab('projects')">Projects</button></li>
-          <li><button class="tab-btn" data-tab="skills" onclick="showTab('skills')">Skills &amp; Certifications</button></li>
+          <li><button class="tab-btn" data-tab="skills" onclick="showTab('skills')">Skills</button></li>
+          <li><button class="tab-btn" data-tab="certs" onclick="showTab('certs')">Certifications</button></li>
           <li><button class="tab-btn" data-tab="play" onclick="showTab('play')">Things I Like</button></li>
         </ul>
       </nav>
@@ -1600,6 +1551,13 @@
   <!-- ================= 1. HOME TAB ================= -->
   <section class="panel active" id="tab-home">
     <div class="container">
+
+      <div class="editorial-hero reveal">
+        <div class="editorial-top-meta">
+          <span>Creative Portfolio</span>
+          <span>2026</span>
+          <span>(01)</span>
+        </div>
 
         <div class="editorial-giant-title">NASHIMAH</div>
 
@@ -1626,12 +1584,15 @@
             <div class="editorial-name">Nashimah Najar</div>
             <div class="home-tagline reveal">A curious mind who likes making sense of things</div>
             <p>
-              Welcome to my space. Explore my personal side, my Professional Development,
+              Welcome to my space. Explore my personal side, my professional development,
               selected projects, and a little playground of things I like.
             </p>
           </div>
         </div>
       </div>
+
+      <div class="section-label reveal">Explore</div>
+      <h2 class="section-title reveal">Where To Next</h2>
 
       <div class="home-quick-nav">
         <button class="home-nav-card reveal" onclick="showTab('me')">
@@ -1643,19 +1604,19 @@
         <button class="home-nav-card reveal" onclick="showTab('career')">
           <div class="nav-num">02 / Career</div>
           <h3>Professional Development</h3>
-          <p>Manufacturing systems, data analytics, education, and work experience.</p>
+          <p>Manufacturing systems, data analytics, and continuous learning.</p>
+        </button>
+
+        <button class="home-nav-card reveal" onclick="showTab('education')">
+          <div class="nav-num">03 / Academics</div>
+          <h3>Education</h3>
+          <p>Academic background, Diploma, Bachelor's, and achievements.</p>
         </button>
 
         <button class="home-nav-card reveal" onclick="showTab('projects')">
-          <div class="nav-num">03 / Work</div>
+          <div class="nav-num">04 / Work</div>
           <h3>Projects</h3>
           <p>Wafer trend monitoring, NCP workflow, SPC analytics, and reporting automation.</p>
-        </button>
-
-        <button class="home-nav-card reveal" onclick="showTab('play')">
-          <div class="nav-num">04 / Fun</div>
-          <h3>Things I Like</h3>
-          <p>Beyond Engineering — a quick brain game for a break.</p>
         </button>
       </div>
 
@@ -1753,7 +1714,7 @@
     </div>
   </section>
 
-  <!-- ================= 3. Professional Development ================= -->
+  <!-- ================= 3. PROFESSIONAL DEVELOPMENT ================= -->
   <section class="panel" id="tab-career">
     <div class="container">
 
@@ -1762,7 +1723,7 @@
           <div class="badge reveal"><span class="pulse"></span> Open to Manufacturing Systems &amp; Data Analytics roles</div>
           <h1 class="hero-name reveal">Nashimah <span class="grad">Najar</span></h1>
           <div class="hero-role reveal">Manufacturing Systems &amp; Data Analytics Professional</div>
-                    <div class="hero-headline reveal"><span id="typewriter"></span><span class="type-cursor"></span></div>
+          <div class="hero-headline reveal"><span id="typewriter"></span><span class="type-cursor"></span></div>
           <p class="reveal">
             Manufacturing quality professional with hands-on experience in semiconductor
             manufacturing, process control and manufacturing data integration. I combine
@@ -1807,81 +1768,39 @@
         </div>
       </div>
 
-      <div class="career-two-col">
-        <div>
-          <div class="section-label reveal">Academic Background</div>
-          <h2 class="section-title reveal">Education</h2>
-          <div class="timeline">
-            <div class="timeline-item reveal">
-              <div class="date">EXPECTED 2030</div>
-              <h3>Bachelor of Mechanical Engineering (Part-Time)</h3>
-              <div class="org">Universiti Teknologi Malaysia (UTM), Kuala Lumpur</div>
-              <p>Currently pursuing a part-time Bachelor's degree in Mechanical Engineering,
-                 balancing professional work with continuous technical development.</p>
-            </div>
-            <div class="timeline-item reveal">
-              <div class="date">DECEMBER 2020</div>
-              <h3>Diploma in Mechanical Engineering</h3>
-              <div class="org">Politeknik Kota Kinabalu &bull; CGPA 3.67</div>
-              <p>Dean's and Excellent Student's Award recipient. Achieved strong academic
-                 performance across mechanical engineering fundamentals and applied projects.</p>
-            </div>
+      <div style="margin-top:2.5rem;">
+        <div class="section-label reveal">Career</div>
+        <h2 class="section-title reveal">Professional Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="date">OCT 2022 – PRESENT</div>
+            <h3>QC Technician</h3>
+            <div class="org">Shin Etsu Handotai (M) Sdn. Bhd.</div>
+            <p>Troubleshoot manufacturing data integration system failures to support accurate,
+               reliable and timely production data flow. Administer and maintain online process
+               control platforms, ensuring traceability and alignment between product specifications
+               and control plans. Support process monitoring through statistical process control
+               and manufacturing data analysis. Conduct internal audits covering ISO 9001, IATF 16949,
+               ISO 14001 and ISO 45001. Coordinate audit activities, non-conformance reporting and
+               corrective action verification. Deliver internal training on SPC, QMS awareness and
+               cleanroom protocols.</p>
           </div>
-
-          <div class="section-label reveal" style="margin-top:2rem;">Achievements</div>
-          <div class="cards">
-            <div class="card reveal">
-              <div class="card-tag">Academic</div>
-              <h3>Dean's Award</h3>
-              <p>Dean's and Excellent Student's Award at Politeknik Kota Kinabalu.</p>
-            </div>
-            <div class="card reveal">
-              <div class="card-tag">Volunteer</div>
-              <h3>ASEAN Volunteer Mission</h3>
-              <p>Malaysia Delegation, ASEAN Volunteer Mission by YSS (2019).</p>
-            </div>
-            <div class="card reveal">
-              <div class="card-tag">Innovation</div>
-              <h3>Smart Farming IoT</h3>
-              <p>SCIENTEX 1st Runner Up — Smart Farming with IoT (2019).</p>
-            </div>
+          <div class="timeline-item reveal">
+            <div class="date">PREVIOUS</div>
+            <h3>AutoCAD Drafter</h3>
+            <div class="org">FCC Engineering Sdn. Bhd.</div>
+            <p>Prepared technical drawings in accordance with customer specifications and project
+               requirements. Interpreted engineering sketches, survey data and technical documents
+               to produce transportation plans, sections and layouts. Conducted drawing quality
+               checks and compliance verification.</p>
           </div>
-        </div>
-
-        <div>
-          <div class="section-label reveal">Career</div>
-          <h2 class="section-title reveal">Professional Experience</h2>
-          <div class="timeline">
-            <div class="timeline-item reveal">
-              <div class="date">OCT 2022 – PRESENT</div>
-              <h3>QC Technician</h3>
-              <div class="org">Shin Etsu Handotai (M) Sdn. Bhd.</div>
-              <p>Troubleshoot manufacturing data integration system failures to support accurate,
-                 reliable and timely production data flow. Administer and maintain online process
-                 control platforms, ensuring traceability and alignment between product specifications
-                 and control plans. Support process monitoring through statistical process control
-                 and manufacturing data analysis. Conduct internal audits covering ISO 9001, IATF 16949,
-                 ISO 14001 and ISO 45001. Coordinate audit activities, non-conformance reporting and
-                 corrective action verification. Deliver internal training on SPC, QMS awareness and
-                 cleanroom protocols.</p>
-            </div>
-            <div class="timeline-item reveal">
-              <div class="date">PREVIOUS</div>
-              <h3>AutoCAD Drafter</h3>
-              <div class="org">FCC Engineering Sdn. Bhd.</div>
-              <p>Prepared technical drawings in accordance with customer specifications and project
-                 requirements. Interpreted engineering sketches, survey data and technical documents
-                 to produce transportation plans, sections and layouts. Conducted drawing quality
-                 checks and compliance verification.</p>
-            </div>
-            <div class="timeline-item reveal">
-              <div class="date">PREVIOUS</div>
-              <h3>Data Entry</h3>
-              <div class="org">Sodec Datacapture Sdn. Bhd.</div>
-              <p>Maintained accurate company database and spreadsheet records. Verified and corrected
-                 data to ensure completeness and accuracy. Managed electronic and physical records
-                 while maintaining confidentiality.</p>
-            </div>
+          <div class="timeline-item reveal">
+            <div class="date">PREVIOUS</div>
+            <h3>Data Entry</h3>
+            <div class="org">Sodec Datacapture Sdn. Bhd.</div>
+            <p>Maintained accurate company database and spreadsheet records. Verified and corrected
+               data to ensure completeness and accuracy. Managed electronic and physical records
+               while maintaining confidentiality.</p>
           </div>
         </div>
       </div>
@@ -1889,7 +1808,51 @@
     </div>
   </section>
 
-  <!-- ================= 4. PROJECTS ================= -->
+  <!-- ================= 4. EDUCATION ================= -->
+  <section class="panel" id="tab-education">
+    <div class="container">
+      <div class="section-label reveal">Academic Background</div>
+      <h2 class="section-title reveal">Education</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="date">EXPECTED 2030</div>
+          <h3>Bachelor of Mechanical Engineering (Part-Time)</h3>
+          <div class="org">Universiti Teknologi Malaysia (UTM), Kuala Lumpur</div>
+          <p>Currently pursuing a part-time Bachelor's degree in Mechanical Engineering,
+             balancing professional work with continuous technical development.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="date">DECEMBER 2020</div>
+          <h3>Diploma in Mechanical Engineering</h3>
+          <div class="org">Politeknik Kota Kinabalu &bull; CGPA 3.67</div>
+          <p>Dean's and Excellent Student's Award recipient. Achieved strong academic
+             performance across mechanical engineering fundamentals and applied projects.</p>
+        </div>
+      </div>
+
+      <div class="section-label reveal" style="margin-top:2.5rem;">Achievements</div>
+      <h2 class="section-title reveal">Key Highlights</h2>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-tag">Academic</div>
+          <h3>Dean's Award</h3>
+          <p>Dean's and Excellent Student's Award at Politeknik Kota Kinabalu.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">Volunteer</div>
+          <h3>ASEAN Volunteer Mission</h3>
+          <p>Malaysia Delegation, ASEAN Volunteer Mission by YSS (2019).</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-tag">Innovation</div>
+          <h3>Smart Farming IoT</h3>
+          <p>SCIENTEX 1st Runner Up — Smart Farming with IoT (2019).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. PROJECTS ================= -->
   <section class="panel" id="tab-projects">
     <div class="container">
       <div class="section-label reveal">Welcome to My e-Portfolio</div>
@@ -1953,7 +1916,7 @@
     </div>
   </section>
 
-  <!-- ================= 5. SKILLS & CERTIFICATIONS ================= -->
+  <!-- ================= 6. SKILLS ================= -->
   <section class="panel" id="tab-skills">
     <div class="container">
       <div class="section-label reveal">Technical Stack</div>
@@ -2000,19 +1963,22 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div style="margin-top:2.5rem;">
-        <div class="section-label reveal">Professional Development</div>
-        <h2 class="section-title reveal">Training &amp; Certifications</h2>
-        <div class="certs-grid">
-          <div class="cert reveal">Supervisor Development Program (Ongoing)</div>
-          <div class="cert reveal">Analysing Data with Power BI — Mar 2025</div>
-          <div class="cert reveal">IATF 16949 Awareness &amp; Internal Auditor — Feb 2025</div>
-          <div class="cert reveal">Cleanroom in Manufacturing Industry — Oct 2024</div>
-          <div class="cert reveal">Auditing Core Tools — Sep 2024</div>
-          <div class="cert reveal">IATF 16949 Understanding &amp; Internal Audits — Jul 2024</div>
-          <div class="cert reveal">Train the Trainer (TTT) — Jul 2023</div>
-        </div>
+  <!-- ================= 7. CERTIFICATIONS ================= -->
+  <section class="panel" id="tab-certs">
+    <div class="container">
+      <div class="section-label reveal">Professional Development</div>
+      <h2 class="section-title reveal">Training &amp; Certifications</h2>
+      <div class="certs-grid">
+        <div class="cert reveal">Supervisor Development Program (Ongoing)</div>
+        <div class="cert reveal">Analysing Data with Power BI — Mar 2025</div>
+        <div class="cert reveal">IATF 16949 Awareness &amp; Internal Auditor — Feb 2025</div>
+        <div class="cert reveal">Cleanroom in Manufacturing Industry — Oct 2024</div>
+        <div class="cert reveal">Auditing Core Tools — Sep 2024</div>
+        <div class="cert reveal">IATF 16949 Understanding &amp; Internal Audits — Jul 2024</div>
+        <div class="cert reveal">Train the Trainer (TTT) — Jul 2023</div>
       </div>
 
       <div class="connect-box reveal">
@@ -2027,7 +1993,7 @@
     </div>
   </section>
 
-  <!-- ================= 6. THINGS I LIKE (PLAYGROUND) ================= -->
+  <!-- ================= 8. THINGS I LIKE (PLAYGROUND) ================= -->
   <section class="panel" id="tab-play">
     <div class="container">
       <div class="play-hero">
