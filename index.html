@@ -905,18 +905,28 @@
     .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--text); margin-bottom: 0.4rem; }
     .card p { font-size: 0.85rem; color: var(--muted); }
 
-    /* ================= PROJECT SLIDESHOW ================= */
-    .slideshow-wrap {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.8rem;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
+    /* ================= PROJECTS TILE GRID ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.5rem;
     }
 
-    .slideshow-wrap::before {
+    .project-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-tile::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -924,115 +934,140 @@
       background: var(--accent);
     }
 
-    .slide { display: none; animation: slideIn 0.4s ease; }
-    .slide.active { display: block; }
-
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(16px); }
-      to   { opacity: 1; transform: translateX(0); }
+    .project-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
 
-    .slide-num {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.14em;
-      margin-bottom: 0.5rem;
-    }
-
-    .slide h3 {
-      font-family: 'Anton', Impact, sans-serif;
-      font-size: 1.65rem;
-      font-weight: 400;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .slide .meta {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .slide p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 1.2rem;
-    }
-
-    .slide-outcome {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.35rem 0.8rem;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-
-    .slide-nav {
+    .tile-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-top: 1.4rem;
-      gap: 1rem;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .slide-arrows { display: flex; gap: 0.5rem; }
-
-    .slide-arrow {
-      width: 38px; height: 38px;
-      border-radius: 4px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1rem;
+    .tile-num {
+      font-size: 0.68rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .slide-arrow:hover { border-color: var(--accent); color: var(--accent); }
-
-    .slide-dots { display: flex; gap: 0.4rem; align-items: center; }
-
-    .slide-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      border: none;
-      background: var(--border-strong);
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.25s ease;
-    }
-    .slide-dot.active {
-      background: var(--accent);
-      width: 24px;
-      border-radius: 999px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
-    .tech { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
-
-    .tech span {
-      font-size: 0.66rem;
+    .tile-badge {
+      font-size: 0.64rem;
       font-weight: 700;
-      padding: 0.22rem 0.55rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .project-tile h3 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .tile-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tile p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .tile-outcome {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+
+    .tile-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tile-tech span {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
       border-radius: 4px;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--accent-border);
+    }
+
+    .tile-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .tile-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tile-btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .tile-btn-primary:hover {
+      background: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .tile-btn-outline {
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: transparent;
+    }
+    .tile-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* ================= SKILLS & CERTS ================= */
@@ -1852,69 +1887,17 @@
     </div>
   </section>
 
-  <!-- ================= 5. PROJECTS ================= -->
+  <!-- ================= 5. PROJECTS (TILE GRID) ================= -->
   <section class="panel" id="tab-projects">
     <div class="container">
       <div class="section-label reveal">Welcome to My e-Portfolio</div>
       <h2 class="section-title reveal">Featured Projects</h2>
-      <div class="slideshow-wrap reveal" id="slideshow">
-        <div class="slide active" data-slide="0">
-          <div class="slide-num">PROJECT 01</div>
-          <h3>Wafer Trend Monitoring System</h3>
-          <div class="meta">Manufacturing Digitalisation</div>
-          <p>A web-based manufacturing data monitoring solution for wafer measurement trends,
-             lot identification, data-mapping logic and centralised traceability.</p>
-          <div class="slide-outcome">Centralised traceability &amp; trend visibility</div>
-          <div class="tech">
-            <span>PHP</span><span>MySQL</span><span>JavaScript</span>
-            <span>HTML</span><span>CSS</span>
-          </div>
-        </div>
-        <div class="slide" data-slide="1">
-          <div class="slide-num">PROJECT 02</div>
-          <h3>NCP Management System</h3>
-          <div class="meta">Quality Workflow Digitalisation</div>
-          <p>Web-based non-conformance management application with database workflows,
-             corrective/preventive action tracking, automated PDF memo generation and
-             role-based access concepts.</p>
-          <div class="slide-outcome">Digital non-conformance workflow</div>
-          <div class="tech">
-            <span>PHP</span><span>MySQL</span><span>JavaScript</span>
-            <span>HTML</span><span>CSS</span>
-          </div>
-        </div>
-        <div class="slide" data-slide="2">
-          <div class="slide-num">PROJECT 03</div>
-          <h3>Manufacturing SPC Analytics</h3>
-          <div class="meta">Process Monitoring</div>
-          <p>Analytical dashboards for manufacturing quality data using SPC concepts,
-             machine-level, order-level and parameter-level performance monitoring.</p>
-          <div class="slide-outcome">Process performance visibility</div>
-          <div class="tech">
-            <span>Power BI</span><span>Excel</span><span>SPC</span><span>DAX</span>
-          </div>
-        </div>
-        <div class="slide" data-slide="3">
-          <div class="slide-num">PROJECT 04</div>
-          <h3>Quality Report Enhancement</h3>
-          <div class="meta">Reporting Automation</div>
-          <p>Enhanced quality reporting processes in Microsoft Excel, reducing
-             report-generation time by approximately 80%.</p>
-          <div class="slide-outcome">~80% reduction in report-generation time</div>
-          <div class="tech">
-            <span>Excel</span><span>Automation</span>
-          </div>
-        </div>
-        <div class="slide-nav">
-          <div class="slide-arrows">
-            <button class="slide-arrow" onclick="prevSlide()" aria-label="Previous">&#8592;</button>
-            <button class="slide-arrow" onclick="nextSlide()" aria-label="Next">&#8594;</button>
-          </div>
-          <div class="slide-dots" id="slideDots"></div>
-        </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <div style="color: var(--muted); font-size: 0.9rem;">Loading projects...</div>
       </div>
     </div>
-  </section>
+  </section> 
 
   <!-- ================= 6. SKILLS ================= -->
   <section class="panel" id="tab-skills">
@@ -2129,9 +2112,6 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (name === 'projects') startSlideshow();
-      else stopSlideshow();
     }
 
     /* ================= THEME ================= */
@@ -2216,68 +2196,6 @@
         }, 800);
       });
     })();
-
-    /* ================= PROJECT SLIDESHOW ================= */
-    var currentSlide = 0;
-    var slideTimer = null;
-
-    function initSlideshow() {
-      var dotsContainer = document.getElementById('slideDots');
-      if (!dotsContainer) return;
-
-      var slides = document.querySelectorAll('.slide');
-      dotsContainer.innerHTML = '';
-
-      slides.forEach(function (_, i) {
-        var dot = document.createElement('button');
-        dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        dot.onclick = function () { goToSlide(i); };
-        dotsContainer.appendChild(dot);
-      });
-    }
-
-    function goToSlide(index) {
-      var slides = document.querySelectorAll('.slide');
-      var dots = document.querySelectorAll('.slide-dot');
-      if (!slides.length) return;
-
-      currentSlide = (index + slides.length) % slides.length;
-
-      slides.forEach(function (s, i) {
-        s.classList.toggle('active', i === currentSlide);
-      });
-
-      dots.forEach(function (d, i) {
-        d.classList.toggle('active', i === currentSlide);
-      });
-    }
-
-    function nextSlide() { goToSlide(currentSlide + 1); }
-    function prevSlide() { goToSlide(currentSlide - 1); }
-
-    function startSlideshow() {
-      stopSlideshow();
-      slideTimer = setInterval(nextSlide, 5000);
-    }
-
-    function stopSlideshow() {
-      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      initSlideshow();
-    });
-
-    var slideshowEl = document.getElementById('slideshow');
-    if (slideshowEl) {
-      slideshowEl.addEventListener('mouseenter', stopSlideshow);
-      slideshowEl.addEventListener('mouseleave', function () {
-        if (document.getElementById('tab-projects').classList.contains('active')) {
-          startSlideshow();
-        }
-      });
-    }
 
     activateReveals(document.getElementById('tab-home'));
 
@@ -2552,6 +2470,71 @@
     loadAudioFromManifest();
     loadCarouselFromManifest();
 
+        /* ================= PROJECTS TILE GRID ================= */
+    var PROJECTS_MANIFEST = 'demos/list.json';
+
+    function loadProjectsFromManifest() {
+      var grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      fetch(PROJECTS_MANIFEST, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('projects manifest missing');
+          return res.json();
+        })
+        .then(function (data) {
+          var projects = (data && data.projects) || [];
+          if (!projects.length) throw new Error('empty');
+          renderProjects(projects);
+        })
+        .catch(function () {
+          grid.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">Projects list unavailable. Add demos/list.json to load projects.</div>';
+        });
+    }
+
+    function renderProjects(projects) {
+      var grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      projects.forEach(function (p) {
+        var tile = document.createElement('article');
+        tile.className = 'project-tile reveal';
+
+        var techHtml = (p.tech || []).map(function (t) {
+          return '<span>' + t + '</span>';
+        }).join('');
+
+        var actionHtml = '';
+        if (p.demoUrl) {
+          actionHtml += '<a href="' + p.demoUrl + '" target="_blank" rel="noopener" class="tile-btn tile-btn-primary">Try Live Demo →</a>';
+        }
+        if (p.codeUrl) {
+          actionHtml += '<a href="' + p.codeUrl + '" target="_blank" rel="noopener" class="tile-btn tile-btn-outline">View Code</a>';
+        }
+
+        tile.innerHTML =
+          '<div class="tile-top">' +
+            '<span class="tile-num">' + (p.num || '') + '</span>' +
+            '<span class="tile-badge">' + (p.badge || '') + '</span>' +
+          '</div>' +
+          '<h3>' + (p.title || '') + '</h3>' +
+          '<div class="tile-meta">' + (p.meta || '') + '</div>' +
+          '<p>' + (p.description || '') + '</p>' +
+          '<div class="tile-outcome">' + (p.outcome || '') + '</div>' +
+          '<div class="tile-tech">' + techHtml + '</div>' +
+          '<div class="tile-actions">' + actionHtml + '</div>';
+
+        grid.appendChild(tile);
+      });
+
+      activateReveals(grid);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadProjectsFromManifest();
+    });
+
     /* ================= BRAIN GAME ================= */
     var gameScore = 0;
     var correctAnswer = 0;
@@ -2780,6 +2763,9 @@
     window.addEventListener('load', function () {
       renderSettings(getSettings());
     });
+
+        loadAudioFromManifest();
+    loadCarouselFromManifest();
   </script>
 
 </body>
