@@ -3,133 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wafer Chip Mapping</title>
+    <title>Wafer Chip Mapping · Classic B&W</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* ===== 6 COLORFUL THEMES ===== */
-        :root, [data-theme="forest"] {
-            --bg: #f0f2f0;
-            --bg-grad: radial-gradient(circle at top left, #f7fee7 0%, #f0f2f0 60%, #dcfce7 100%);
+        /* ===== CLASSIC BLACK & WHITE — HEADER DARK GREY, NO OUTLINE ===== */
+        :root {
+            --bg: #ffffff;
             --panel: #ffffff;
-            --border: #bbf7d0;
-            --accent: #2c3e1f;
-            --accent-light: #4a6b32;
-            --chip-x1: #ef4444;
-            --chip-x2: #3b82f6;
-            --quad-line: #cbd5e1;
-            --clock-label: #6b7280;
-            --row-hover: #f0fdf4;
-        }
-        [data-theme="ocean"] {
-            --bg: #e0f2fe;
-            --bg-grad: radial-gradient(circle at top left, #ecfeff 0%, #e0f2fe 55%, #dbeafe 100%);
-            --panel: #ffffff;
-            --border: #7dd3fc;
-            --accent: #0c4a6e;
-            --accent-light: #0284c7;
-            --row-hover: #f0f9ff;
-        }
-        [data-theme="sunset"] {
-            --bg: #ffedd5;
-            --bg-grad: radial-gradient(circle at top left, #fef9c3 0%, #ffedd5 55%, #fee2e2 100%);
-            --panel: #ffffff;
-            --border: #fdba74;
-            --accent: #7c2d12;
-            --accent-light: #ea580c;
-            --row-hover: #fff7ed;
-        }
-        [data-theme="berry"] {
-            --bg: #fae8ff;
-            --bg-grad: radial-gradient(circle at top left, #fdf2f8 0%, #fae8ff 55%, #ede9fe 100%);
-            --panel: #ffffff;
-            --border: #f0abfc;
-            --accent: #581c87;
-            --accent-light: #c026d3;
-            --row-hover: #fdf4ff;
-        }
-        [data-theme="cyber"] {
-            --bg: #0f172a;
-            --bg-grad: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 60%, #042f2e 100%);
-            --panel: #1e293b;
-            --border: #06b6d4;
-            --accent: #0f172a;
-            --accent-light: #0891b2;
-            --quad-line: #475569;
-            --clock-label: #94a3b8;
-            --row-hover: #334155;
-        }
-        [data-theme="matcha"] {
-            --bg: #fefce8;
-            --bg-grad: radial-gradient(circle at top left, #ecfccb 0%, #fefce8 55%, #ccfbf1 100%);
-            --panel: #ffffff;
-            --border: #a3e635;
-            --accent: #14532d;
-            --accent-light: #65a30d;
-            --row-hover: #f7fee7;
+            --border: #000000;
+            --accent: #000000;
+            --accent-light: #333333;
+            --chip-x1: #000000;
+            --chip-x2: #666666;
+            --quad-line: #aaaaaa;
+            --clock-label: #555555;
+            --row-hover: #f0f0f0;
         }
 
         html, body { height: 100%; margin: 0; }
         body {
             font-family: 'Courier New', Courier, monospace;
-            background-color: var(--bg);
-            background-image: var(--bg-grad);
-            color: #1f2937;
+            background-color: #ffffff;
+            color: #111111;
             text-transform: uppercase;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             font-size: 14px;
             letter-spacing: 0.02em;
-            transition: background 0.35s ease, color 0.25s ease;
-        }
-        body[data-theme="cyber"],
-        [data-theme="cyber"] body {
-            color: #e2e8f0;
-        }
-        [data-theme="cyber"] .log-table th {
-            background: #0f172a;
-            color: #67e8f9;
-        }
-        [data-theme="cyber"] .log-table td {
-            border-bottom-color: #334155;
-            color: #e2e8f0;
-        }
-        [data-theme="cyber"] .factory-input {
-            background: #0f172a;
-            color: #e2e8f0;
-            border-color: #334155;
-        }
-        [data-theme="cyber"] .factory-input[readonly] {
-            background: #1e293b;
-            color: #94a3b8;
-        }
-        [data-theme="cyber"] .wafer-tab {
-            background: #0f172a;
-            color: #94a3b8;
-            border-color: #334155;
-        }
-        [data-theme="cyber"] .wafer-tab.active {
-            background: #0891b2;
-            color: #ffffff;
-            border-color: #22d3ee;
-        }
-        [data-theme="cyber"] .input-label {
-            color: #94a3b8;
+            transition: none;
         }
 
-        /* ===== HEADER ===== */
+        /* ===== HEADER — DARK GREY, NO OUTLINE ===== */
         .app-header {
-            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-            color: white;
+            background: #333333;          /* dark grey */
+            color: #ffffff;
             padding: 0.6rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
-            border-bottom: 3px solid rgba(255,255,255,0.25);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border: none;                 /* no outline */
+            box-shadow: none;             /* no shadow */
             flex-wrap: wrap;
             gap: 0.5rem;
         }
@@ -142,9 +59,9 @@
             gap: 0.5rem;
         }
         .header-btn {
-            background: rgba(255,255,255,0.18);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
+            background: #444444;
+            color: #ffffff;
+            border: 1px solid #666666;
             border-radius: 0.35rem;
             padding: 0.35rem 0.85rem;
             font-size: 12px;
@@ -154,31 +71,15 @@
             font-family: 'Courier New', Courier, monospace;
             transition: background 0.15s;
         }
-        .header-btn:hover { background: rgba(255,255,255,0.3); }
+        .header-btn:hover { background: #555555; }
         .header-btn.active {
-            background: rgba(255,255,255,0.42);
+            background: #ffffff;
+            color: #333333;
             border-color: #ffffff;
         }
         .theme-picker {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 0.35rem;
-            padding: 0.25rem 0.55rem;
+            display: none;
         }
-        .theme-picker select {
-            background: transparent;
-            color: white;
-            font-size: 11px;
-            font-weight: 800;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            font-family: 'Courier New', Courier, monospace;
-        }
-        .theme-picker option { color: #1f2937; }
 
         .app-shell {
             display: flex;
@@ -192,59 +93,58 @@
 
         /* ===== COMMON PANEL / INPUTS / BUTTONS ===== */
         .panel-box {
-            background: var(--panel);
-            border: 2px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #000000;
             border-radius: 0.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            transition: background 0.25s ease, border-color 0.25s ease;
+            box-shadow: none;
         }
         .factory-input {
             padding: 0.42rem 0.6rem;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.35rem;
             font-weight: 700;
             font-size: 14px;
-            background: #fafafa;
-            color: #1f2937;
+            background: #ffffff;
+            color: #111111;
             outline: none;
             font-family: 'Courier New', Courier, monospace;
         }
-        .factory-input:focus { border-color: var(--accent-light); background: #fff; }
-        .factory-input[readonly] { background: #f3f4f6; color: #6b7280; cursor: not-allowed; }
+        .factory-input:focus { border-color: #000000; background: #f9f9f9; }
+        .factory-input[readonly] { background: #f0f0f0; color: #444444; cursor: not-allowed; }
 
         .btn-save {
-            background: var(--accent-light); color: white; font-weight: 800; border-radius: 0.4rem;
-            padding: 0.45rem 1.1rem; font-size: 13px; border: none; cursor: pointer; font-family: inherit;
+            background: #000000; color: #ffffff; font-weight: 800; border-radius: 0.4rem;
+            padding: 0.45rem 1.1rem; font-size: 13px; border: 2px solid #000000; cursor: pointer; font-family: inherit;
         }
-        .btn-save:hover { background: var(--accent); }
+        .btn-save:hover { background: #333333; }
 
         .btn-eraser {
-            background: #f3f4f6; color: #374151; font-weight: 800; border-radius: 0.4rem;
-            padding: 0.45rem 1rem; font-size: 13px; border: 2px solid #d1d5db; cursor: pointer; font-family: inherit;
+            background: #ffffff; color: #000000; font-weight: 800; border-radius: 0.4rem;
+            padding: 0.45rem 1rem; font-size: 13px; border: 2px solid #000000; cursor: pointer; font-family: inherit;
         }
-        .btn-eraser.active { background: #dc2626; color: white; border-color: #991b1b; }
+        .btn-eraser.active { background: #000000; color: #ffffff; }
 
         .btn-send {
-            background: #1d4ed8; color: white; font-weight: 800; border-radius: 0.4rem;
-            padding: 0.45rem 1.3rem; font-size: 13px; border: none; cursor: pointer; font-family: inherit;
+            background: #000000; color: #ffffff; font-weight: 800; border-radius: 0.4rem;
+            padding: 0.45rem 1.3rem; font-size: 13px; border: 2px solid #000000; cursor: pointer; font-family: inherit;
         }
-        .btn-send:hover { background: #1e40af; }
+        .btn-send:hover { background: #333333; }
 
         .btn-danger {
-            background: #dc2626; color: white; font-weight: 800; border-radius: 0.4rem;
-            padding: 0.4rem 0.9rem; font-size: 12px; border: none; cursor: pointer; font-family: inherit;
+            background: #000000; color: #ffffff; font-weight: 800; border-radius: 0.4rem;
+            padding: 0.4rem 0.9rem; font-size: 12px; border: 2px solid #000000; cursor: pointer; font-family: inherit;
         }
-        .btn-danger:hover:not(:disabled) { background: #991b1b; }
-        .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-danger:hover:not(:disabled) { background: #333333; }
+        .btn-danger:disabled { opacity: 0.35; cursor: not-allowed; }
 
         .btn-export {
-            background: #0f766e; color: white; font-weight: 800; border-radius: 0.4rem;
-            padding: 0.4rem 0.9rem; font-size: 12px; border: none; cursor: pointer; font-family: inherit;
+            background: #ffffff; color: #000000; font-weight: 800; border-radius: 0.4rem;
+            padding: 0.4rem 0.9rem; font-size: 12px; border: 2px solid #000000; cursor: pointer; font-family: inherit;
         }
-        .btn-export:hover { background: #115e59; }
+        .btn-export:hover { background: #f0f0f0; }
 
         .badge-total {
-            background: rgba(255,255,255,0.22); padding: 0.2rem 0.7rem; border-radius: 999px;
+            background: #222222; color: #ffffff; padding: 0.2rem 0.7rem; border-radius: 999px;
             font-weight: 800; font-size: 12px;
         }
 
@@ -254,69 +154,73 @@
             flex-shrink: 0; flex-wrap: wrap;
         }
         .ingot-bar .field { display: flex; flex-direction: column; gap: 0.15rem; }
-        .input-label { font-size: 10px; font-weight: 700; color: #6b7280; letter-spacing: 0.06em; }
+        .input-label { font-size: 10px; font-weight: 700; color: #555555; letter-spacing: 0.06em; }
 
         /* ===== WAFER TABS & PANEL ===== */
         .wafer-tabs {
-            display: flex; gap: 0.5rem; padding: 0.5rem 0.75rem 0; background: var(--panel);
-            border: 2px solid var(--border); border-bottom: none; border-radius: 0.5rem 0.5rem 0 0;
+            display: flex; gap: 0.5rem; padding: 0.5rem 0.75rem 0; background: #ffffff;
+            border: 2px solid #000000; border-bottom: none; border-radius: 0.5rem 0.5rem 0 0;
             flex-shrink: 0; flex-wrap: wrap;
         }
         .wafer-tab {
-            padding: 0.35rem 0.85rem; border: 2px solid var(--border); border-bottom: none;
+            padding: 0.35rem 0.85rem; border: 2px solid #000000; border-bottom: none;
             border-radius: 0.4rem 0.4rem 0 0; font-weight: 800; font-size: 12px; cursor: pointer;
-            background: #fafafa; color: #6b7280;
+            background: #f0f0f0; color: #555555;
         }
-        .wafer-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .wafer-tab.active { background: #000000; color: #ffffff; border-color: #000000; }
 
         .wafer-panel {
-            flex: 1; min-height: 0; background: var(--panel); border: 2px solid var(--border);
+            flex: 1; min-height: 0; background: #ffffff; border: 2px solid #000000;
             border-radius: 0 0.5rem 0.5rem 0.5rem; display: flex; flex-direction: column; overflow: hidden;
         }
         .panel-header {
-            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-            color: white; padding: 0.5rem 0.9rem; font-weight: 800;
+            background: #333333; color: #ffffff; padding: 0.5rem 0.9rem; font-weight: 800;
             font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
             flex-wrap: wrap; gap: 0.5rem;
+            border: none;
         }
 
-        /* ===== DUAL WAFER STAGE (SIDE BY SIDE) ===== */
+        /* ===== DUAL WAFER STAGE ===== */
         .wafer-stage { flex: 1; min-height: 0; display: flex; flex-direction: row; padding: 0.5rem; gap: 0.5rem; overflow: hidden; }
         .wafer-half {
             flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center;
-            position: relative; border: 1px solid var(--border); border-radius: 0.4rem; overflow: hidden;
+            position: relative; border: 1px solid #000000; border-radius: 0.4rem; overflow: hidden;
         }
-        .wafer-half.x1-half { border-color: #fecaca; background: #fff5f5; }
-        .wafer-half.x2-half { border-color: #bfdbfe; background: #f0f7ff; }
+        .wafer-half.x1-half { border-color: #000000; background: #ffffff; }
+        .wafer-half.x2-half { border-color: #000000; background: #ffffff; }
         .half-label {
             position: absolute; top: 0.3rem; left: 0.5rem; font-size: 10px; font-weight: 800;
-            z-index: 2; padding: 0.1rem 0.4rem; border-radius: 0.25rem; color: white;
+            z-index: 2; padding: 0.1rem 0.4rem; border-radius: 0.25rem; color: #ffffff; background: #000000;
         }
-        .x1-half .half-label { background: var(--chip-x1); }
-        .x2-half .half-label { background: var(--chip-x2); }
         .wafer-half svg { width: 100%; height: 100%; cursor: crosshair; user-select: none; }
         body.eraser-active .wafer-half svg { cursor: not-allowed; }
-        body.eraser-active .wafer-half { box-shadow: inset 0 0 0 2px rgba(220, 38, 38, 0.35); }
+        body.eraser-active .wafer-half { box-shadow: inset 0 0 0 2px #000000; }
 
         /* ===== DATA TABLE ===== */
         .log-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
         .log-table th {
-            background: #f8fafc; color: #374151; padding: 0.6rem 0.75rem; font-weight: 800;
-            border-bottom: 2px solid var(--accent-light); position: sticky; top: 0; z-index: 5; font-size: 11px;
+            background: #f0f0f0; color: #000000; padding: 0.6rem 0.75rem; font-weight: 800;
+            border-bottom: 2px solid #000000; position: sticky; top: 0; z-index: 5; font-size: 11px;
         }
-        .log-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e5e7eb; }
-        .log-table tr:hover { background: var(--row-hover); }
+        .log-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #cccccc; }
+        .log-table tr:hover { background: #f0f0f0; }
 
-        .badge-x1 { background: #fee2e2; color: #991b1b; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 11px; font-weight: 800; }
-        .badge-x2 { background: #dbeafe; color: #1e40af; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 11px; font-weight: 800; }
+        .badge-x1 { background: #000000; color: #ffffff; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 11px; font-weight: 800; }
+        .badge-x2 { background: #666666; color: #ffffff; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 11px; font-weight: 800; }
 
         .admin-toggle { display: flex; align-items: center; gap: 0.4rem; font-size: 11px; font-weight: 800; cursor: pointer; }
         .hidden { display: none !important; }
+
+        /* SVG overrides for classic monochrome */
+        .wafer-half svg circle { stroke: #000000 !important; }
+        .wafer-half svg line { stroke: #aaaaaa !important; }
+        .wafer-half svg text { fill: #555555 !important; }
+        .wafer-half svg path { stroke: #000000 !important; }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER — DARK GREY, NO OUTLINE -->
     <header class="app-header">
         <div class="brand">
             <i data-lucide="circle-dot" size="18"></i>
@@ -326,25 +230,12 @@
             <button id="navMapping" class="header-btn active" onclick="switchView('mapping')">MAPPING</button>
             <button id="navLog" class="header-btn" onclick="switchView('log')">LOG</button>
             <button id="navStats" class="header-btn" onclick="switchView('stats')">STATISTIC</button>
-            <div class="theme-picker">
-                <i data-lucide="palette" size="13"></i>
-                <select id="themeSelect" onchange="changeTheme(this.value)">
-                    <option value="forest">🌲 FOREST</option>
-                    <option value="ocean">🌊 OCEAN</option>
-                    <option value="sunset">🌅 SUNSET</option>
-                    <option value="berry">🍇 BERRY</option>
-                    <option value="cyber">⚡ CYBER</option>
-                    <option value="matcha">🍵 MATCHA</option>
-                </select>
-            </div>
         </div>
     </header>
 
     <div class="app-shell">
 
-        <!-- ========================================================= -->
-        <!-- VIEW 1: MAPPING                                           -->
-        <!-- ========================================================= -->
+        <!-- MAPPING VIEW -->
         <div id="viewMapping" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:0.75rem;">
             <div class="panel-box ingot-bar">
                 <div class="field">
@@ -379,40 +270,40 @@
                     <div class="wafer-half x1-half">
                         <span class="half-label">X1 · FRONT</span>
                         <svg id="waferSvgX1" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
-                            <circle cx="300" cy="300" r="260" fill="#ffffff" stroke="#ef4444" stroke-width="4"/>
-                            <line x1="300" y1="40" x2="300" y2="560" stroke="var(--quad-line)" stroke-width="2" stroke-dasharray="8 4"/>
-                            <line x1="40" y1="300" x2="560" y2="300" stroke="var(--quad-line)" stroke-width="2" stroke-dasharray="8 4"/>
-                            <g font-family="Courier New, monospace" font-size="14" font-weight="800" fill="var(--clock-label)">
+                            <circle cx="300" cy="300" r="260" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+                            <line x1="300" y1="40" x2="300" y2="560" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 4"/>
+                            <line x1="40" y1="300" x2="560" y2="300" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 4"/>
+                            <g font-family="Courier New, monospace" font-size="14" font-weight="800" fill="#555555">
                                 <g class="clock-tick" data-clock="12" data-side="X1" style="cursor:pointer;">
                                     <text x="300" y="28" text-anchor="middle">12</text>
-                                    <line x1="300" y1="38" x2="300" y2="48" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="300" y1="38" x2="300" y2="48" stroke="#555555" stroke-width="2"/>
                                     <circle cx="300" cy="40" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="3" data-side="X1" style="cursor:pointer;">
                                     <text x="580" y="304" text-anchor="middle">3</text>
-                                    <line x1="552" y1="300" x2="562" y2="300" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="552" y1="300" x2="562" y2="300" stroke="#555555" stroke-width="2"/>
                                     <circle cx="560" cy="300" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="6" data-side="X1" style="cursor:pointer;">
                                     <text x="300" y="582" text-anchor="middle">6</text>
-                                    <line x1="300" y1="552" x2="300" y2="562" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="300" y1="552" x2="300" y2="562" stroke="#555555" stroke-width="2"/>
                                     <circle cx="300" cy="560" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="9" data-side="X1" style="cursor:pointer;">
                                     <text x="20" y="304" text-anchor="middle">9</text>
-                                    <line x1="38" y1="300" x2="48" y2="300" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="38" y1="300" x2="48" y2="300" stroke="#555555" stroke-width="2"/>
                                     <circle cx="40" cy="300" r="16" fill="transparent"/>
                                 </g>
                             </g>
-                            <g font-family="Courier New, monospace" font-size="20" font-weight="800" fill="#9ca3af" opacity="0.6">
+                            <g font-family="Courier New, monospace" font-size="20" font-weight="800" fill="#aaaaaa" opacity="0.6">
                                 <text x="415" y="185" text-anchor="middle">I</text>
                                 <text x="415" y="425" text-anchor="middle">II</text>
                                 <text x="185" y="425" text-anchor="middle">III</text>
                                 <text x="185" y="185" text-anchor="middle">IV</text>
                             </g>
-                            <path d="M 285 55 L 300 85 L 315 55" fill="none" stroke="#ef4444" stroke-width="3"/>
+                            <path d="M 285 55 L 300 85 L 315 55" fill="none" stroke="#000000" stroke-width="3"/>
                             <g id="chipMarkersX1"></g>
-                            <text id="coordReadoutX1" x="300" y="596" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Courier New, monospace">CHIP LOC: --</text>
+                            <text id="coordReadoutX1" x="300" y="596" text-anchor="middle" font-size="11" fill="#555555" font-family="Courier New, monospace">CHIP LOC: --</text>
                         </svg>
                     </div>
 
@@ -420,49 +311,47 @@
                     <div class="wafer-half x2-half">
                         <span class="half-label">X2 · BACK</span>
                         <svg id="waferSvgX2" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
-                            <circle cx="300" cy="300" r="260" fill="#ffffff" stroke="#3b82f6" stroke-width="4"/>
-                            <line x1="300" y1="40" x2="300" y2="560" stroke="var(--quad-line)" stroke-width="2" stroke-dasharray="8 4"/>
-                            <line x1="40" y1="300" x2="560" y2="300" stroke="var(--quad-line)" stroke-width="2" stroke-dasharray="8 4"/>
-                            <g font-family="Courier New, monospace" font-size="14" font-weight="800" fill="var(--clock-label)">
+                            <circle cx="300" cy="300" r="260" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+                            <line x1="300" y1="40" x2="300" y2="560" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 4"/>
+                            <line x1="40" y1="300" x2="560" y2="300" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="8 4"/>
+                            <g font-family="Courier New, monospace" font-size="14" font-weight="800" fill="#555555">
                                 <g class="clock-tick" data-clock="12" data-side="X2" style="cursor:pointer;">
                                     <text x="300" y="28" text-anchor="middle">12</text>
-                                    <line x1="300" y1="38" x2="300" y2="48" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="300" y1="38" x2="300" y2="48" stroke="#555555" stroke-width="2"/>
                                     <circle cx="300" cy="40" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="3" data-side="X2" style="cursor:pointer;">
                                     <text x="580" y="304" text-anchor="middle">3</text>
-                                    <line x1="552" y1="300" x2="562" y2="300" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="552" y1="300" x2="562" y2="300" stroke="#555555" stroke-width="2"/>
                                     <circle cx="560" cy="300" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="6" data-side="X2" style="cursor:pointer;">
                                     <text x="300" y="582" text-anchor="middle">6</text>
-                                    <line x1="300" y1="552" x2="300" y2="562" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="300" y1="552" x2="300" y2="562" stroke="#555555" stroke-width="2"/>
                                     <circle cx="300" cy="560" r="16" fill="transparent"/>
                                 </g>
                                 <g class="clock-tick" data-clock="9" data-side="X2" style="cursor:pointer;">
                                     <text x="20" y="304" text-anchor="middle">9</text>
-                                    <line x1="38" y1="300" x2="48" y2="300" stroke="var(--clock-label)" stroke-width="2"/>
+                                    <line x1="38" y1="300" x2="48" y2="300" stroke="#555555" stroke-width="2"/>
                                     <circle cx="40" cy="300" r="16" fill="transparent"/>
                                 </g>
                             </g>
-                            <g font-family="Courier New, monospace" font-size="20" font-weight="800" fill="#9ca3af" opacity="0.6">
+                            <g font-family="Courier New, monospace" font-size="20" font-weight="800" fill="#aaaaaa" opacity="0.6">
                                 <text x="415" y="185" text-anchor="middle">I</text>
                                 <text x="415" y="425" text-anchor="middle">II</text>
                                 <text x="185" y="425" text-anchor="middle">III</text>
                                 <text x="185" y="185" text-anchor="middle">IV</text>
                             </g>
-                            <path d="M 285 55 L 300 85 L 315 55" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                            <path d="M 285 55 L 300 85 L 315 55" fill="none" stroke="#000000" stroke-width="3"/>
                             <g id="chipMarkersX2"></g>
-                            <text id="coordReadoutX2" x="300" y="596" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Courier New, monospace">CHIP LOC: --</text>
+                            <text id="coordReadoutX2" x="300" y="596" text-anchor="middle" font-size="11" fill="#555555" font-family="Courier New, monospace">CHIP LOC: --</text>
                         </svg>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- VIEW 2: LOG (ADMIN MODE + MULTI-DELETE)                   -->
-        <!-- ========================================================= -->
+        <!-- LOG VIEW -->
         <div id="viewLog" class="panel-box hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
             <div class="panel-header">
                 <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
@@ -470,7 +359,7 @@
                     <span class="badge-total" id="logCountBadge">0 ROWS</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-                    <label class="admin-toggle bg-white/15 px-2.5 py-1 rounded">
+                    <label class="admin-toggle" style="background:rgba(255,255,255,0.15); padding:0.2rem 0.6rem; border-radius:0.25rem;">
                         <input type="checkbox" id="adminModeToggle" onchange="toggleAdminMode(this.checked)">
                         <span>ADMIN MODE</span>
                     </label>
@@ -483,8 +372,7 @@
                 </div>
             </div>
 
-            <!-- Filter Bar -->
-            <div style="display:flex;gap:0.6rem;padding:0.6rem 0.9rem;background:rgba(0,0,0,0.03);border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center;">
+            <div style="display:flex;gap:0.6rem;padding:0.6rem 0.9rem;background:#f8f8f8;border-bottom:1px solid #cccccc;flex-wrap:wrap;align-items:center;">
                 <input type="text" id="logSearch" class="factory-input" placeholder="SEARCH INGOT..." style="width:190px;font-size:12px;" oninput="renderLogTable()">
                 <select id="logFilterSide" class="factory-input" style="font-size:12px;" onchange="renderLogTable()">
                     <option value="ALL">SIDE: ALL</option>
@@ -525,23 +413,20 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- VIEW 3: STATISTIC (COMPACT — NO OVERFLOW)                 -->
-        <!-- ========================================================= -->
+        <!-- STATISTIC VIEW -->
         <div id="viewStats" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:0.5rem;overflow:hidden;">
-            <!-- KPI Strip -->
             <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.5rem;flex-shrink:0;">
                 <div class="panel-box" style="padding:0.5rem 0.75rem;">
                     <div class="input-label">TOTAL CHIPS</div>
-                    <div id="statTotal" style="font-size:22px;font-weight:900;color:var(--accent-light);line-height:1.1;">0</div>
+                    <div id="statTotal" style="font-size:22px;font-weight:900;color:#000000;line-height:1.1;">0</div>
                 </div>
                 <div class="panel-box" style="padding:0.5rem 0.75rem;">
-                    <div class="input-label" style="color:#b91c1c;">X1 · FRONT</div>
-                    <div id="statX1" style="font-size:22px;font-weight:900;color:#ef4444;line-height:1.1;">0</div>
+                    <div class="input-label" style="color:#000000;">X1 · FRONT</div>
+                    <div id="statX1" style="font-size:22px;font-weight:900;color:#000000;line-height:1.1;">0</div>
                 </div>
                 <div class="panel-box" style="padding:0.5rem 0.75rem;">
-                    <div class="input-label" style="color:#1d4ed8;">X2 · BACK</div>
-                    <div id="statX2" style="font-size:22px;font-weight:900;color:#3b82f6;line-height:1.1;">0</div>
+                    <div class="input-label" style="color:#666666;">X2 · BACK</div>
+                    <div id="statX2" style="font-size:22px;font-weight:900;color:#666666;line-height:1.1;">0</div>
                 </div>
                 <div class="panel-box" style="padding:0.5rem 0.75rem;">
                     <div class="input-label">TOP LOCATION</div>
@@ -549,7 +434,6 @@
                 </div>
             </div>
 
-            <!-- Charts Row (flex-1, bounded height) -->
             <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:0.5rem;flex:1;min-height:0;">
                 <div class="panel-box" style="padding:0.5rem 0.75rem;display:flex;flex-direction:column;min-height:0;">
                     <div class="input-label" style="margin-bottom:0.25rem;flex-shrink:0;">CHIPS BY LOCATION (X1 VS X2)</div>
@@ -565,7 +449,6 @@
                 </div>
             </div>
 
-            <!-- Compact Breakdown Table -->
             <div class="panel-box" style="flex-shrink:0;overflow:hidden;">
                 <div class="panel-header" style="padding:0.3rem 0.75rem;font-size:11px;">
                     <span>LOCATION BREAKDOWN</span>
@@ -608,37 +491,24 @@
         let chartLoc = null;
         let chartSide = null;
 
-        // ==================== THEME SWITCHER ====================
-        function changeTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('selectedTheme', theme);
-        }
-
         // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('selectedTheme') || 'forest';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            document.getElementById('themeSelect').value = savedTheme;
-
             lucide.createIcons();
             initSvgListeners('X1');
             initSvgListeners('X2');
             renderWaferTabs();
 
-            // Keyboard shortcuts on Mapping view
             document.addEventListener('keydown', (e) => {
                 if (document.getElementById('viewMapping').classList.contains('hidden')) return;
 
                 const tag = document.activeElement?.tagName;
                 const isTyping = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT');
 
-                // ENTER -> Save / Send
                 if (e.key === 'Enter' && !isTyping) {
                     e.preventDefault();
                     sendWafers();
                 }
 
-                // BACKSPACE -> Undo last chip tick on active wafer
                 if (e.key === 'Backspace' && !isTyping) {
                     e.preventDefault();
                     if (activeWaferIdx < 0) return;
@@ -754,7 +624,7 @@
             const tabs = document.getElementById('waferTabs');
             tabs.innerHTML = '';
             if (wafers.length === 0) {
-                tabs.innerHTML = '<div style="color:#9ca3af;font-size:12px;padding:0.4rem;">ENTER INGOT NO TO AUTO-CREATE W1 &amp; W2, OR CLICK "ADD WAFER".</div>';
+                tabs.innerHTML = '<div style="color:#888888;font-size:12px;padding:0.4rem;">ENTER INGOT NO TO AUTO-CREATE W1 &amp; W2, OR CLICK "ADD WAFER".</div>';
                 document.getElementById('activeWaferName').innerText = '';
                 return;
             }
@@ -825,8 +695,8 @@
                 if (c.side !== side) return;
                 const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 circle.setAttribute('cx', c.x); circle.setAttribute('cy', c.y); circle.setAttribute('r', 8);
-                circle.setAttribute('fill', c.side === 'X1' ? 'var(--chip-x1)' : 'var(--chip-x2)');
-                circle.setAttribute('stroke', '#fff'); circle.setAttribute('stroke-width', '2');
+                circle.setAttribute('fill', c.side === 'X1' ? '#000000' : '#666666');
+                circle.setAttribute('stroke', '#ffffff'); circle.setAttribute('stroke-width', '2');
                 const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
                 title.textContent = `${c.side} · CHIP LOC: ${c.chipLoc}`;
                 circle.appendChild(title);
@@ -880,7 +750,7 @@
             renderWaferTabs(); renderChipMarkers('X1'); renderChipMarkers('X2'); updateCounts();
         }
 
-        // ==================== LOG & ADMIN MULTI-DELETE ====================
+        // ==================== LOG & ADMIN ====================
         function getFilteredLogs() {
             const q = document.getElementById('logSearch').value.trim().toUpperCase();
             const side = document.getElementById('logFilterSide').value;
@@ -950,7 +820,7 @@
             tbody.innerHTML = '';
 
             if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${isAdminMode ? 8 : 6}" style="text-align:center;padding:2rem;color:#9ca3af;">NO LOG RECORDS FOUND.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${isAdminMode ? 8 : 6}" style="text-align:center;padding:2rem;color:#888888;">NO LOG RECORDS FOUND.</td></tr>`;
                 return;
             }
 
@@ -962,7 +832,7 @@
                     <td class="admin-col ${isAdminMode ? '' : 'hidden'}" style="text-align:center;">
                         <input type="checkbox" ${checkedAttr} onchange="toggleRowSelect(${r.id}, this.checked)">
                     </td>
-                    <td style="font-size:12px;color:#6b7280;">${r.date} ${r.time}</td>
+                    <td style="font-size:12px;color:#555555;">${r.date} ${r.time}</td>
                     <td style="font-weight:800;">${r.ingotNo}</td>
                     <td>${r.diameter}</td>
                     <td style="font-weight:800;">${r.waferNo}</td>
@@ -993,7 +863,7 @@
             URL.revokeObjectURL(url);
         }
 
-        // ==================== STATISTIC (COMPACT — NO OVERFLOW) ====================
+        // ==================== STATISTIC ====================
         function renderStats() {
             const total = savedRawRows.length;
             const x1Count = savedRawRows.filter(r => r.side === 'X1').length;
@@ -1022,8 +892,8 @@
                 data: {
                     labels: ALL_LOCS,
                     datasets: [
-                        { label: 'X1 (FRONT)', data: ALL_LOCS.map(l => locStats[l].x1), backgroundColor: '#ef4444' },
-                        { label: 'X2 (BACK)',  data: ALL_LOCS.map(l => locStats[l].x2), backgroundColor: '#3b82f6' }
+                        { label: 'X1 (FRONT)', data: ALL_LOCS.map(l => locStats[l].x1), backgroundColor: '#000000' },
+                        { label: 'X2 (BACK)',  data: ALL_LOCS.map(l => locStats[l].x2), backgroundColor: '#666666' }
                     ]
                 },
                 options: {
@@ -1039,7 +909,7 @@
                 type: 'doughnut',
                 data: {
                     labels: ['X1 · FRONT', 'X2 · BACK'],
-                    datasets: [{ data: [x1Count, x2Count], backgroundColor: ['#ef4444', '#3b82f6'] }]
+                    datasets: [{ data: [x1Count, x2Count], backgroundColor: ['#000000', '#666666'] }]
                 },
                 options: {
                     responsive: true,
@@ -1056,8 +926,8 @@
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="padding:0.25rem 0.6rem;font-weight:900;">${loc}</td>
-                    <td style="padding:0.25rem 0.6rem;text-align:center;color:#b91c1c;font-weight:700;">${s.x1}</td>
-                    <td style="padding:0.25rem 0.6rem;text-align:center;color:#1d4ed8;font-weight:700;">${s.x2}</td>
+                    <td style="padding:0.25rem 0.6rem;text-align:center;color:#000000;font-weight:700;">${s.x1}</td>
+                    <td style="padding:0.25rem 0.6rem;text-align:center;color:#666666;font-weight:700;">${s.x2}</td>
                     <td style="padding:0.25rem 0.6rem;text-align:center;font-weight:900;">${s.total}</td>
                     <td style="padding:0.25rem 0.6rem;text-align:center;">${pct}%</td>
                 `;
