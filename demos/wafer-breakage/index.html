@@ -3,71 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wafer Breakage · Data Entry</title>
+    <title>Wafer Breakage · Data Entry · Classic B&W</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* ===== 6 COLORFUL THEMES ===== */
-        :root, [data-theme="forest"] {
-            --bg: #f0f2f0;
-            --bg-grad: radial-gradient(circle at top left, #f7fee7 0%, #f0f2f0 60%, #dcfce7 100%);
+        /* ===== CLASSIC BLACK & WHITE — HEADER DARK GREY, NO OUTLINE ===== */
+        :root {
+            --bg: #ffffff;
             --panel: #ffffff;
-            --border: #d1d5db;
-            --accent: #2c3e1f;
-            --accent-light: #4a6b32;
-            --highlight: #fef3c7;
-            --highlight-border: #d97706;
-        }
-        [data-theme="ocean"] {
-            --bg: #e0f2fe;
-            --bg-grad: radial-gradient(circle at top left, #ecfeff 0%, #e0f2fe 55%, #dbeafe 100%);
-            --panel: #ffffff;
-            --border: #7dd3fc;
-            --accent: #0c4a6e;
-            --accent-light: #0284c7;
-            --highlight: #e0f2fe;
-            --highlight-border: #0284c7;
-        }
-        [data-theme="sunset"] {
-            --bg: #ffedd5;
-            --bg-grad: radial-gradient(circle at top left, #fef9c3 0%, #ffedd5 55%, #fee2e2 100%);
-            --panel: #ffffff;
-            --border: #fdba74;
-            --accent: #7c2d12;
-            --accent-light: #ea580c;
-            --highlight: #fef3c7;
-            --highlight-border: #ea580c;
-        }
-        [data-theme="berry"] {
-            --bg: #fae8ff;
-            --bg-grad: radial-gradient(circle at top left, #fdf2f8 0%, #fae8ff 55%, #ede9fe 100%);
-            --panel: #ffffff;
-            --border: #f0abfc;
-            --accent: #581c87;
-            --accent-light: #c026d3;
-            --highlight: #fae8ff;
-            --highlight-border: #c026d3;
-        }
-        [data-theme="cyber"] {
-            --bg: #0f172a;
-            --bg-grad: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 60%, #042f2e 100%);
-            --panel: #1e293b;
-            --border: #06b6d4;
-            --accent: #0f172a;
-            --accent-light: #0891b2;
-            --highlight: #164e63;
-            --highlight-border: #22d3ee;
-        }
-        [data-theme="matcha"] {
-            --bg: #fefce8;
-            --bg-grad: radial-gradient(circle at top left, #ecfccb 0%, #fefce8 55%, #ccfbf1 100%);
-            --panel: #ffffff;
-            --border: #a3e635;
-            --accent: #14532d;
-            --accent-light: #65a30d;
-            --highlight: #ecfccb;
-            --highlight-border: #65a30d;
+            --border: #000000;
+            --accent: #000000;
+            --accent-light: #333333;
+            --highlight: #f0f0f0;
+            --highlight-border: #000000;
         }
 
         html, body {
@@ -76,57 +25,27 @@
         }
         body {
             font-family: 'Courier New', Courier, monospace;
-            background-color: var(--bg);
-            background-image: var(--bg-grad);
-            color: #1f2937;
+            background-color: #ffffff;
+            color: #111111;
             text-transform: uppercase;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             font-size: 15px;
             letter-spacing: 0.02em;
-            transition: background 0.3s ease, color 0.25s ease;
         }
 
-        /* Cyber dark-mode overrides */
-        [data-theme="cyber"] body { color: #e2e8f0; }
-        [data-theme="cyber"] .factory-input,
-        [data-theme="cyber"] .matrix-cell,
-        [data-theme="cyber"] .settings-item,
-        [data-theme="cyber"] .kpi-card,
-        [data-theme="cyber"] .report-filter-bar input,
-        [data-theme="cyber"] .report-filter-bar select,
-        [data-theme="cyber"] .log-toolbar input,
-        [data-theme="cyber"] .settings-add-form input[type="text"] {
-            background: #0f172a;
-            color: #e2e8f0;
-            border-color: #334155;
-        }
-        [data-theme="cyber"] .matrix-table th,
-        [data-theme="cyber"] .photo-label {
-            background: #0f172a;
-            color: #67e8f9;
-        }
-        [data-theme="cyber"] .matrix-table td { color: #e2e8f0; }
-        [data-theme="cyber"] .log-table tr:hover { background: #334155; }
-        [data-theme="cyber"] .log-table td { color: #e2e8f0; border-bottom-color: #334155; }
-        [data-theme="cyber"] .input-label,
-        [data-theme="cyber"] .kpi-label,
-        [data-theme="cyber"] .report-filter-bar label,
-        [data-theme="cyber"] .admin-toggle { color: #94a3b8; }
-        [data-theme="cyber"] .settings-add-form { background: #0f172a; }
-        [data-theme="cyber"] .kpi-value { color: #22d3ee; }
-
-        /* ===== TOP HEADER BAR ===== */
+        /* ===== TOP HEADER BAR — DARK GREY, NO OUTLINE ===== */
         .app-header {
-            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-            color: white;
+            background: #333333;
+            color: #ffffff;
             padding: 0.6rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
-            border-bottom: 3px solid rgba(255,255,255,0.25);
+            border: none;
+            box-shadow: none;
         }
         .app-header .brand {
             font-weight: 800;
@@ -143,9 +62,9 @@
             flex-wrap: wrap;
         }
         .header-btn {
-            background: rgba(255,255,255,0.15);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.25);
+            background: #444444;
+            color: #ffffff;
+            border: 1px solid #666666;
             border-radius: 0.35rem;
             padding: 0.35rem 0.8rem;
             font-size: 12px;
@@ -155,31 +74,15 @@
             font-family: 'Courier New', Courier, monospace;
             transition: background 0.15s;
         }
-        .header-btn:hover { background: rgba(255,255,255,0.28); }
+        .header-btn:hover { background: #555555; }
         .header-btn.active {
-            background: rgba(255,255,255,0.35);
-            border-color: rgba(255,255,255,0.6);
+            background: #ffffff;
+            color: #333333;
+            border-color: #ffffff;
         }
         .theme-picker {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: rgba(255,255,255,0.18);
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 0.35rem;
-            padding: 0.25rem 0.5rem;
+            display: none;
         }
-        .theme-picker select {
-            background: transparent;
-            color: white;
-            font-size: 11px;
-            font-weight: 800;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            font-family: 'Courier New', Courier, monospace;
-        }
-        .theme-picker option { color: #1f2937; }
 
         .app-shell {
             display: flex;
@@ -207,18 +110,18 @@
             min-height: 0;
         }
         .factory-panel {
-            background: var(--panel);
-            border: 2px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #000000;
             border-radius: 0.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: none;
             display: flex;
             flex-direction: column;
             min-height: 0;
             height: 100%;
         }
         .panel-header {
-            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-            color: white;
+            background: #333333;
+            color: #ffffff;
             padding: 0.55rem 0.9rem;
             font-weight: 800;
             font-size: 15px;
@@ -228,6 +131,7 @@
             align-items: center;
             border-radius: 0.3rem 0.3rem 0 0;
             flex-shrink: 0;
+            border: none;
         }
         .panel-body {
             flex: 1;
@@ -239,7 +143,7 @@
         .input-label {
             font-size: 12px;
             font-weight: 700;
-            color: #6b7280;
+            color: #555555;
             margin-bottom: 0.15rem;
             display: block;
             letter-spacing: 0.06em;
@@ -247,32 +151,31 @@
         .factory-input {
             width: 100%;
             padding: 0.45rem 0.6rem;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.35rem;
             font-weight: 700;
             font-size: 16px;
-            background: #fafafa;
-            color: #1f2937;
+            background: #ffffff;
+            color: #111111;
             outline: none;
             font-family: 'Courier New', Courier, monospace;
             letter-spacing: 0.04em;
         }
         .factory-input:focus {
-            border-color: var(--accent-light);
-            background: #fff;
-            box-shadow: 0 0 0 2px rgba(74,107,50,0.15);
+            border-color: #000000;
+            background: #f9f9f9;
         }
         .factory-input[readonly] {
-            background: #f3f4f6;
-            color: #6b7280;
+            background: #f0f0f0;
+            color: #444444;
             cursor: not-allowed;
         }
 
-        /* ===== MATRIX — NO SCROLL BAR ===== */
+        /* ===== MATRIX — PLAIN TABLE DESIGN (NO BOXES IN CELLS) ===== */
         .matrix-wrapper {
             flex: 1;
             min-height: 0;
-            overflow: hidden;
+            overflow: auto;
             display: flex;
             flex-direction: column;
         }
@@ -284,64 +187,69 @@
             flex: 1;
         }
         .matrix-table th {
-            background: #f3f4f6;
-            color: #374151;
+            background: #f0f0f0;
+            color: #000000;
             padding: 0.5rem 0.3rem;
             font-weight: 800;
-            border: 1px solid var(--border);
+            border: 1px solid #000000;
             font-size: 12px;
             text-align: center;
             letter-spacing: 0.06em;
         }
         .matrix-table td {
-            border: 1px solid var(--border);
-            padding: 0.35rem;
+            border: 1px solid #000000;
+            padding: 0.45rem 0.3rem;
             text-align: center;
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background: #ffffff;
+            color: #111111;
         }
         .matrix-table tbody tr { height: 1px; }
-        .matrix-cell {
-            width: 60px;
-            text-align: center;
-            padding: 0.4rem;
-            border: 2px solid #d1d5db;
-            border-radius: 0.3rem;
+        .matrix-table td:first-child {
+            text-align: left;
+            padding-left: 0.75rem;
             font-weight: 800;
-            font-size: 16px;
-            outline: none;
-            background: #fff;
-            font-family: 'Courier New', Courier, monospace;
-            letter-spacing: 0.04em;
-            -moz-appearance: textfield;
         }
-        .matrix-cell::-webkit-outer-spin-button,
-        .matrix-cell::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        .matrix-cell:focus {
-            border-color: var(--accent-light);
-            box-shadow: 0 0 0 2px rgba(74,107,50,0.15);
+        .matrix-table tfoot td {
+            background: #f0f0f0;
+            font-weight: 900;
+            border-top: 2px solid #000000;
         }
-        .matrix-cell.has-val {
-            background: var(--highlight);
-            border-color: var(--highlight-border);
-            color: #92400e;
+        .matrix-table tfoot td:first-child {
+            text-align: left;
+            padding-left: 0.75rem;
+        }
+        /* Highlight cells with non-zero values */
+        .matrix-table td.cell-has-val {
+            background: #f0f0f0;
+            font-weight: 900;
+        }
+        /* Clickable cell hover */
+        .matrix-table td.cell-clickable {
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .matrix-table td.cell-clickable:hover {
+            background: #e0e0e0;
         }
 
-        /* ===== PHOTO REFERENCE — FLEX EQUAL DISTRIBUTION ===== */
+        /* ===== PHOTO REFERENCE ===== */
         .photo-grid { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; }
         .photo-card {
             position: relative;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.4rem;
             overflow: hidden;
             cursor: pointer;
-            background: #fafafa;
+            background: #ffffff;
             transition: border-color 0.15s;
             display: flex;
             flex-direction: column;
             flex: 1 1 0;
             min-height: 0;
         }
-        .photo-card:hover { border-color: var(--accent-light); }
+        .photo-card:hover { border-color: #000000; }
         .photo-card img { width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; display: block; }
         .photo-placeholder {
             width: 100%;
@@ -350,10 +258,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #9ca3af;
+            color: #888888;
             font-size: 11px;
             font-weight: 700;
-            background: #f3f4f6;
+            background: #f0f0f0;
             letter-spacing: 0.06em;
         }
         .photo-label {
@@ -362,9 +270,9 @@
             font-weight: 800;
             text-align: center;
             padding: 0.2rem;
-            color: var(--accent);
-            background: #fff;
-            border-top: 1px solid var(--border);
+            color: #000000;
+            background: #ffffff;
+            border-top: 1px solid #000000;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -373,35 +281,36 @@
         }
 
         .btn-save {
-            background: var(--accent-light);
-            color: white;
+            background: #000000;
+            color: #ffffff;
             font-weight: 800;
             border-radius: 0.4rem;
             padding: 0.5rem 1.2rem;
             font-size: 14px;
             letter-spacing: 0.06em;
             transition: background 0.15s;
-            border: none;
+            border: 2px solid #000000;
             cursor: pointer;
             font-family: 'Courier New', Courier, monospace;
         }
-        .btn-save:hover { background: var(--accent); }
+        .btn-save:hover { background: #333333; }
         .btn-clear {
-            background: #e5e7eb;
-            color: #374151;
+            background: #ffffff;
+            color: #000000;
             font-weight: 800;
             border-radius: 0.4rem;
             padding: 0.5rem 1.2rem;
             font-size: 14px;
             letter-spacing: 0.06em;
             transition: background 0.15s;
-            border: none;
+            border: 2px solid #000000;
             cursor: pointer;
             font-family: 'Courier New', Courier, monospace;
         }
-        .btn-clear:hover { background: #d1d5db; }
+        .btn-clear:hover { background: #f0f0f0; }
         .badge-total {
-            background: rgba(255,255,255,0.2);
+            background: #222222;
+            color: #ffffff;
             padding: 0.2rem 0.7rem;
             border-radius: 999px;
             font-weight: 800;
@@ -420,10 +329,10 @@
             justify-content: space-between;
             gap: 0.5rem;
             padding: 0.5rem 0.75rem;
-            border: 1px solid var(--border);
+            border: 1px solid #000000;
             border-radius: 0.4rem;
             margin-bottom: 0.5rem;
-            background: #fafafa;
+            background: #ffffff;
         }
         .settings-item:last-child { margin-bottom: 0; }
         .settings-item-name {
@@ -440,14 +349,14 @@
             height: 32px;
             border-radius: 0.3rem;
             object-fit: cover;
-            border: 1px solid var(--border);
-            background: #f3f4f6;
+            border: 1px solid #000000;
+            background: #f0f0f0;
             flex-shrink: 0;
         }
         .settings-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
         .icon-btn {
-            background: #e5e7eb;
-            border: none;
+            background: #f0f0f0;
+            border: 1px solid #000000;
             border-radius: 0.35rem;
             padding: 0.35rem;
             cursor: pointer;
@@ -456,28 +365,29 @@
             justify-content: center;
             transition: background 0.15s;
         }
-        .icon-btn:hover { background: #d1d5db; }
-        .icon-btn.danger { background: #fee2e2; color: #991b1b; }
-        .icon-btn.danger:hover { background: #fecaca; }
+        .icon-btn:hover { background: #e0e0e0; }
+        .icon-btn.danger { background: #000000; color: #ffffff; }
+        .icon-btn.danger:hover { background: #333333; }
         .settings-add-form {
             display: flex;
             gap: 0.5rem;
             padding: 0.75rem;
-            border-top: 1px solid var(--border);
-            background: #f9fafb;
+            border-top: 1px solid #000000;
+            background: #f9f9f9;
             flex-shrink: 0;
         }
         .settings-add-form input[type="text"] {
             flex: 1;
             padding: 0.45rem 0.6rem;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.35rem;
             font-weight: 700;
             font-size: 14px;
             font-family: 'Courier New', Courier, monospace;
             outline: none;
+            background: #ffffff;
         }
-        .settings-add-form input[type="text"]:focus { border-color: var(--accent-light); }
+        .settings-add-form input[type="text"]:focus { border-color: #000000; }
         .settings-add-form input[type="file"] { font-size: 11px; font-family: 'Courier New', Courier, monospace; }
 
         /* ===== REPORT VIEW ===== */
@@ -488,26 +398,26 @@
             gap: 0.75rem;
             align-items: flex-end;
             padding: 0.75rem 1rem;
-            background: var(--panel);
-            border: 2px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #000000;
             border-radius: 0.5rem;
             flex-shrink: 0;
         }
         .report-filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.15rem; }
-        .report-filter-bar label { font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.06em; }
+        .report-filter-bar label { font-size: 11px; font-weight: 700; color: #555555; letter-spacing: 0.06em; }
         .report-filter-bar input,
         .report-filter-bar select {
             padding: 0.35rem 0.6rem;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.35rem;
             font-weight: 700;
             font-size: 13px;
             font-family: 'Courier New', Courier, monospace;
-            background: #fafafa;
+            background: #ffffff;
             outline: none;
         }
         .report-filter-bar input:focus,
-        .report-filter-bar select:focus { border-color: var(--accent-light); }
+        .report-filter-bar select:focus { border-color: #000000; }
         .report-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.75rem; min-height: 0; }
         .report-chart-panel { display: flex; flex-direction: column; min-height: 0; height: 100%; }
         .report-chart-body { flex: 1; min-height: 0; padding: 0.75rem; position: relative; }
@@ -515,8 +425,8 @@
         .report-kpi-panel { display: flex; flex-direction: column; min-height: 0; height: 100%; }
         .report-kpi-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.75rem; min-height: 0; }
         .kpi-card {
-            background: #f9fafb;
-            border: 1px solid var(--border);
+            background: #f9f9f9;
+            border: 1px solid #000000;
             border-radius: 0.4rem;
             padding: 0.75rem;
             display: flex;
@@ -525,8 +435,8 @@
             align-items: center;
             text-align: center;
         }
-        .kpi-card .kpi-label { font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.06em; }
-        .kpi-card .kpi-value { font-size: 28px; font-weight: 900; color: var(--accent); font-family: 'Courier New', Courier, monospace; }
+        .kpi-card .kpi-label { font-size: 11px; font-weight: 700; color: #555555; letter-spacing: 0.06em; }
+        .kpi-card .kpi-value { font-size: 28px; font-weight: 900; color: #000000; font-family: 'Courier New', Courier, monospace; }
 
         /* ===== LOG VIEW ===== */
         .log-view { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 0.75rem; overflow: hidden; }
@@ -537,29 +447,29 @@
             align-items: center;
             justify-content: space-between;
             padding: 0.75rem 1rem;
-            background: var(--panel);
-            border: 2px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #000000;
             border-radius: 0.5rem;
             flex-shrink: 0;
         }
         .log-toolbar .left { display: flex; gap: 0.5rem; align-items: center; }
         .log-toolbar input {
             padding: 0.35rem 0.6rem;
-            border: 2px solid var(--border);
+            border: 2px solid #000000;
             border-radius: 0.35rem;
             font-weight: 700;
             font-size: 13px;
             font-family: 'Courier New', Courier, monospace;
-            background: #fafafa;
+            background: #ffffff;
             outline: none;
             width: 200px;
         }
-        .log-toolbar input:focus { border-color: var(--accent-light); }
-        .log-table-wrapper { flex: 1; min-height: 0; overflow: auto; background: var(--panel); border: 2px solid var(--border); border-radius: 0.5rem; }
+        .log-toolbar input:focus { border-color: #000000; }
+        .log-table-wrapper { flex: 1; min-height: 0; overflow: auto; background: #ffffff; border: 2px solid #000000; border-radius: 0.5rem; }
         .log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .log-table th {
-            background: var(--accent);
-            color: white;
+            background: #000000;
+            color: #ffffff;
             padding: 0.5rem 0.6rem;
             font-weight: 800;
             font-size: 11px;
@@ -569,8 +479,8 @@
             top: 0;
             z-index: 5;
         }
-        .log-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); font-family: 'Courier New', Courier, monospace; }
-        .log-table tr:hover { background: #f3f4f6; }
+        .log-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #cccccc; font-family: 'Courier New', Courier, monospace; }
+        .log-table tr:hover { background: #f0f0f0; }
         .admin-toggle {
             display: flex;
             align-items: center;
@@ -579,18 +489,23 @@
             font-weight: 800;
             letter-spacing: 0.06em;
             cursor: pointer;
-            color: #374151;
+            color: #000000;
         }
         .admin-toggle input { width: 16px; height: 16px; cursor: pointer; }
 
         .hidden { display: none !important; }
+
+        /* Tailwind overrides for monochrome */
+        .bg-gray-50, .bg-slate-50 { background-color: #f5f5f5 !important; }
+        .border-gray-200 { border-color: #000000 !important; }
+        .text-gray-400, .text-gray-700, .text-gray-800 { color: #000000 !important; }
+        .text-red-700 { color: #000000 !important; }
+        .bg-black\/70 { background-color: rgba(0,0,0,0.8) !important; }
     </style>
 </head>
 <body>
 
-    <!-- ========================================================= -->
-    <!-- TOP HEADER BAR                                            -->
-    <!-- ========================================================= -->
+    <!-- TOP HEADER BAR — DARK GREY, NO OUTLINE -->
     <header class="app-header">
         <div class="brand">
             <i data-lucide="factory" size="18"></i>
@@ -601,25 +516,12 @@
             <button id="btnLog" class="header-btn" onclick="switchView('log')">LOG</button>
             <button id="btnReport" class="header-btn" onclick="switchView('report')">REPORT</button>
             <button id="btnSettings" class="header-btn" onclick="switchView('settings')">SETTINGS</button>
-            <div class="theme-picker">
-                <i data-lucide="palette" size="13"></i>
-                <select id="themeSelect" onchange="changeTheme(this.value)">
-                    <option value="forest">FOREST</option>
-                    <option value="ocean">OCEAN</option>
-                    <option value="sunset">SUNSET</option>
-                    <option value="berry">BERRY</option>
-                    <option value="cyber">CYBER</option>
-                    <option value="matcha">MATCHA</option>
-                </select>
-            </div>
         </div>
     </header>
 
     <div class="app-shell">
 
-        <!-- ========================================================= -->
-        <!-- MAIN VIEW — DATA ENTRY                                    -->
-        <!-- ========================================================= -->
+        <!-- MAIN VIEW — DATA ENTRY -->
         <div id="viewEntry" class="main-view">
             <div class="top-row">
                 <!-- LEFT (80%) — MATRIX WITH INGOT NO INSIDE -->
@@ -678,9 +580,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- SETTINGS VIEW                                             -->
-        <!-- ========================================================= -->
+        <!-- SETTINGS VIEW -->
         <div id="viewSettings" class="settings-view hidden">
             <div class="settings-grid">
                 <div class="factory-panel settings-panel">
@@ -710,9 +610,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- REPORT VIEW — STATISTICS                                  -->
-        <!-- ========================================================= -->
+        <!-- REPORT VIEW — STATISTICS -->
         <div id="viewReport" class="report-view hidden">
             <div class="report-filter-bar">
                 <div class="filter-group">
@@ -771,9 +669,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- LOG VIEW — ALL SAVED DATA                                 -->
-        <!-- ========================================================= -->
+        <!-- LOG VIEW — ALL SAVED DATA -->
         <div id="viewLog" class="log-view hidden">
             <div class="log-toolbar">
                 <div class="left">
@@ -821,12 +717,6 @@
     </div>
 
     <script>
-        // ==================== THEME SWITCHER ====================
-        function changeTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('selectedTheme', theme);
-        }
-
         // ==================== STATE ====================
         let AREAS = ['AREA 1', 'AREA 2', 'AREA 3', 'AREA 4', 'AREA 5'];
 
@@ -855,12 +745,11 @@
         let pendingTypePhotoId = 0;
         let chartArea = null, chartType = null, chartTrend = null;
 
+        // Matrix data state: { "TYPE|AREA": qty }
+        let matrixData = {};
+
         // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('selectedTheme') || 'forest';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            document.getElementById('themeSelect').value = savedTheme;
-
             updateDateTime();
             renderAll();
             initReportFilters();
@@ -923,25 +812,19 @@
             const existing = savedRecords.filter(r => r.ingot === ingot);
             if (existing.length === 0) return;
 
-            document.querySelectorAll('.matrix-cell').forEach(inp => { inp.value = 0; });
-
-            const map = {};
+            matrixData = {};
             existing.forEach(r => {
                 const key = `${r.type}|${r.area}`;
-                map[key] = (map[key] || 0) + r.qty;
+                matrixData[key] = (matrixData[key] || 0) + r.qty;
             });
 
-            document.querySelectorAll('.matrix-cell').forEach(inp => {
-                const key = `${inp.dataset.type}|${inp.dataset.area}`;
-                if (map[key]) inp.value = map[key];
-            });
-            recalcMatrix();
+            renderMatrix();
 
             window.originalIngotData = { ingot: ingot, records: existing.map(r => ({ ...r })) };
             alert(`ℹ️ Data found for ingot ${ingot}. Matrix loaded. Edit and save to update.`);
         }
 
-        // ==================== MATRIX ====================
+        // ==================== MATRIX (PLAIN TABLE DESIGN) ====================
         function renderMatrix() {
             const head = document.getElementById('matrixHead');
             const tbody = document.getElementById('matrixBody');
@@ -954,72 +837,71 @@
             </tr>`;
 
             tbody.innerHTML = '';
+            const colTotals = Array(AREAS.length).fill(0);
+            const rowTotals = {};
+            let grand = 0;
+
             breakageTypes.forEach((t, rIdx) => {
                 const tr = document.createElement('tr');
-                let cells = `<td class="text-left font-bold text-gray-700 px-3 text-sm">${t.type_name}</td>`;
+                let cells = `<td>${t.type_name}</td>`;
+                let rowTotal = 0;
                 AREAS.forEach((area, cIdx) => {
-                    cells += `<td><input type="text" inputmode="numeric" pattern="[0-9]*" value="0" data-type="${t.type_name}" data-area="${area}" data-row="${rIdx}" data-col="${cIdx}" class="matrix-cell" oninput="handleCellInput(this)" onfocus="this.select()"></td>`;
+                    const key = `${t.type_name}|${area}`;
+                    const qty = matrixData[key] || 0;
+                    rowTotal += qty;
+                    colTotals[cIdx] += qty;
+                    grand += qty;
+                    cells += `<td class="cell-clickable ${qty > 0 ? 'cell-has-val' : ''}" data-type="${t.type_name}" data-area="${area}" data-row="${rIdx}" data-col="${cIdx}" onclick="openCellEdit(this)" title="Click to edit">${qty}</td>`;
                 });
-                cells += `<td class="font-black text-gray-800 text-base" id="rowTotal_${rIdx}">0</td>`;
+                rowTotals[rIdx] = rowTotal;
+                cells += `<td id="rowTotal_${rIdx}">${rowTotal}</td>`;
                 tr.innerHTML = cells;
                 tbody.appendChild(tr);
             });
 
             foot.innerHTML = `<tr class="bg-slate-50 font-black">
-                <td class="text-left px-2 text-sm">AREA TOTAL</td>
-                ${AREAS.map((a, i) => `<td id="areaTotal_${i}">0</td>`).join('')}
-                <td id="grandTotalCell" class="text-red-700">0</td>
+                <td>AREA TOTAL</td>
+                ${AREAS.map((a, i) => `<td id="areaTotal_${i}">${colTotals[i]}</td>`).join('')}
+                <td id="grandTotalCell" class="text-red-700">${grand}</td>
             </tr>`;
 
-            recalcMatrix();
-        }
-
-        function handleCellInput(input) {
-            input.value = input.value.replace(/[^0-9]/g, '');
-            recalcMatrix();
-        }
-
-        function recalcMatrix() {
-            const colTotals = Array(AREAS.length).fill(0);
-            const rowTotals = {};
-            let grand = 0;
-
-            document.querySelectorAll('.matrix-cell').forEach(inp => {
-                const qty = Math.max(0, parseInt(inp.value) || 0);
-                const r = inp.dataset.row;
-                const c = parseInt(inp.dataset.col);
-                inp.classList.remove('has-val');
-                if (qty > 0) inp.classList.add('has-val');
-                rowTotals[r] = (rowTotals[r] || 0) + qty;
-                colTotals[c] += qty;
-                grand += qty;
-            });
-
-            Object.keys(rowTotals).forEach(r => {
-                const el = document.getElementById(`rowTotal_${r}`);
-                if (el) el.innerText = rowTotals[r];
-            });
-            colTotals.forEach((sum, idx) => {
-                const el = document.getElementById(`areaTotal_${idx}`);
-                if (el) el.innerText = sum;
-            });
-            document.getElementById('grandTotalCell').innerText = grand;
             document.getElementById('matrixTotalBadge').innerText = `TOTAL: ${grand} PCS`;
             document.getElementById('saveBtnLabel').innerText = `SAVE ${grand} PCS`;
         }
 
+        // ==================== CELL EDIT (INLINE PROMPT) ====================
+        function openCellEdit(td) {
+            const type = td.dataset.type;
+            const area = td.dataset.area;
+            const key = `${type}|${area}`;
+            const current = matrixData[key] || 0;
+
+            const input = prompt(`Enter quantity for\n${type} / ${area}:`, current);
+            if (input === null) return; // cancelled
+
+            const qty = Math.max(0, parseInt(input.replace(/[^0-9]/g, '')) || 0);
+            if (qty > 0) {
+                matrixData[key] = qty;
+            } else {
+                delete matrixData[key];
+            }
+            renderMatrix();
+        }
+
         function clearMatrix() {
-            document.querySelectorAll('.matrix-cell').forEach(inp => { inp.value = 0; });
-            recalcMatrix();
+            matrixData = {};
+            renderMatrix();
             window.originalIngotData = null;
         }
 
         function saveMatrix() {
-            const cells = [];
-            document.querySelectorAll('.matrix-cell').forEach(inp => {
-                const qty = parseInt(inp.value) || 0;
-                if (qty > 0) cells.push({ type: inp.dataset.type, area: inp.dataset.area, qty });
-            });
+            const cells = Object.entries(matrixData)
+                .filter(([k, v]) => v > 0)
+                .map(([k, v]) => {
+                    const [type, area] = k.split('|');
+                    return { type, area, qty: v };
+                });
+
             if (cells.length === 0) {
                 alert('Please enter at least 1 defect quantity in the matrix.');
                 return;
@@ -1328,7 +1210,7 @@
                 type: 'bar',
                 data: {
                     labels: areaLabels,
-                    datasets: [{ label: 'PCS', data: areaLabels.map(a => areaMap[a] || 0), backgroundColor: '#4a6b32' }]
+                    datasets: [{ label: 'PCS', data: areaLabels.map(a => areaMap[a] || 0), backgroundColor: '#000000' }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
             });
@@ -1339,7 +1221,7 @@
                 type: 'bar',
                 data: {
                     labels: typeLabels,
-                    datasets: [{ label: 'PCS', data: typeLabels.map(t => typeMap[t] || 0), backgroundColor: '#ef4444' }]
+                    datasets: [{ label: 'PCS', data: typeLabels.map(t => typeMap[t] || 0), backgroundColor: '#666666' }]
                 },
                 options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
             });
@@ -1358,8 +1240,8 @@
                     datasets: [{
                         label: 'TOTAL PCS',
                         data: trendLabels.map(d => trendMap[d]),
-                        borderColor: '#2c3e1f',
-                        backgroundColor: 'rgba(74,107,50,0.12)',
+                        borderColor: '#000000',
+                        backgroundColor: 'rgba(0,0,0,0.08)',
                         fill: true,
                         tension: 0.25
                     }]
@@ -1393,7 +1275,7 @@
             const tbody = document.getElementById('logBody');
             tbody.innerHTML = '';
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${admin ? 8 : 7}" style="text-align:center;padding:2rem;color:#9ca3af;">NO RECORDS FOUND.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${admin ? 8 : 7}" style="text-align:center;padding:2rem;color:#888888;">NO RECORDS FOUND.</td></tr>`;
                 return;
             }
 
